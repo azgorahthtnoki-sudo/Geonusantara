@@ -1,0 +1,2381 @@
+# Geonusantara
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoNusantara Atlas &amp; Inderaja 2026 — by:Azril</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            nusantara: {
+              navy: '#06152b',
+              deep: '#0c2447',
+              emerald: '#059669',
+              mint: '#10b981',
+              amber: '#f59e0b',
+              volcano: '#ea580c',
+              coral: '#f43f5e',
+              lagoon: '#0284c7',
+              sand: '#fefce8',
+            }
+          },
+          boxShadow: {
+            'vibrant': '0 14px 34px -10px rgba(6, 21, 43, 0.22)',
+            'glow-emerald': '0 10px 25px -5px rgba(16, 185, 129, 0.35)',
+            'glow-amber': '0 10px 25px -5px rgba(245, 158, 11, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Animasi lembut & latar bergradasi Nusantara yang dinamis */
+    .nusantara-hero-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.26), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(245, 158, 11, 0.25), transparent 38%),
+        radial-gradient(circle at 52% 88%, rgba(244, 63, 94, 0.20), transparent 42%),
+        linear-gradient(135deg, #06152b 0%, #0b254a 48%, #073b4c 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .dark-glass {
+      background: rgba(8, 25, 50, 0.78);
+      backdrop-filter: blur(12px);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .pin-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: pulseRing 2.2s infinite ease-out;
+      pointer-events: none;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-sky-50/60 to-amber-50/50 text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast Notifikasi Non-Alert -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-nusantara-navy text-white px-4 py-3 shadow-2xl border border-emerald-400/40 flex items-center gap-3 transition-all duration-300">
+    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 font-bold">✓</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- HEADER & IDENTITAS by:Azril -->
+  <header class="nusantara-hero-bg text-white relative overflow-hidden border-b border-white/10">
+    <!-- Pola dekoratif garis lintang/bujur -->
+    <div class="pointer-events-none absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 relative z-10">
+      <!-- Baris Atas: Badge Creator by:Azril + Tanggal Aktif -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3.5 py-1.5 backdrop-blur-md">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-wide text-amber-300">by:Azril</span>
+          <span class="text-white/40">•</span>
+          <span class="text-xs text-sky-100">Kurator &amp; Kreator Atlas Geografi Nusantara</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="activeDatePill" class="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-amber-200">
+            <span>📅</span>
+            <span id="headerDateText">12 Desember 2026</span>
+          </span>
+          <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-1.5 shadow-glow-emerald transition transform active:scale-95">
+            <span>🔗</span>
+            <span>Bagikan Web</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Judul Utama & Ringkasan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 rounded-xl bg-coral-500/20 border border-rose-400/35 px-3 py-1 text-xs font-semibold text-rose-200">
+            <span>🛰️</span>
+            <span>Penginderaan Jarak Jauh &amp; Geografi Bumi Indonesia</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            GeoNusantara Atlas &amp; <span class="bg-gradient-to-r from-amber-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent">Inderaja 2026</span>
+          </h1>
+          <p class="text-sm sm:text-base text-sky-100/90 max-w-3xl leading-relaxed">
+            Jelajahi seluruh wajah Bumi Indonesia—dari barisan gunung api, hutan hujan tropis, terumbu karang, hingga 38 provinsi, kota, pulau, dan zona waktu. Sentuh, perbesar, deteksi spektral citra, cari data, atau buka arsip waktu hari ini maupun sebelumnya.
+          </p>
+        </div>
+
+        <!-- Kartu Cepat Creator & Statistik -->
+        <div class="lg:col-span-4 dark-glass rounded-2xl p-4 sm:p-5 border border-white/15 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Edisi Eksplorasi</p>
+              <p class="text-lg font-extrabold text-white">by:Azril <span class="text-xs font-normal text-sky-200">(Indonesia Only)</span></p>
+            </div>
+            <span class="rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs px-3 py-1.5 shadow">38 PROVINSI</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+              <div class="text-base sm:text-lg font-extrabold text-amber-300">9 Titik</div>
+              <div class="text-[11px] text-sky-200">Peta Interaktif</div>
+            </div>
+            <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+              <div class="text-base sm:text-lg font-extrabold text-emerald-300">4 Mode</div>
+              <div class="text-[11px] text-sky-200">Citra Inderaja</div>
+            </div>
+            <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+              <div class="text-base sm:text-lg font-extrabold text-cyan-300">3 Waktu</div>
+              <div class="text-[11px] text-sky-200">WIB·WITA·WIT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilah Pencarian Langsung + Pemilih Waktu / Arsip -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-3 bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/20">
+        <div class="lg:col-span-7 relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-200">🔎</span>
+          <input
+            id="globalSearchInput"
+            type="text"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="Cari provinsi, kota, pulau, wilayah, 8 unsur citra, 5 geosfer, atau inderaja (cth: Merapi, Raja Ampat, NDVI, WITA, Tekstur)..."
+            class="w-full rounded-xl bg-slate-950/75 text-white placeholder-sky-200/60 border border-white/15 focus:border-emerald-400 focus:outline-none pl-10 pr-24 py-2.5 text-xs sm:text-sm"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearGlobalSearch()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 rounded-lg bg-white/15 hover:bg-white/25 px-2.5 py-1 text-xs font-semibold text-white transition"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col sm:flex-row gap-2">
+          <label for="archiveDateSelect" class="sr-only">Pilih Tanggal Arsip</label>
+          <select
+            id="archiveDateSelect"
+            onchange="handleDateChange(this.value)"
+            class="flex-1 rounded-xl bg-slate-950/75 text-amber-200 border border-amber-300/30 focus:border-amber-400 focus:outline-none px-3 py-2.5 text-xs sm:text-sm font-semibold"
+          >
+            <option value="2026-12-12" selected>📅 12 Des 2026 (Hari Ini — Puncak Musim Hujan)</option>
+            <option value="2026-11-24">🗓️ 24 Nov 2026 (Peralihan Monsun Timur ke Barat)</option>
+            <option value="2026-08-17">🗓️ 17 Agu 2026 (Musim Kemarau &amp; Anomali SST)</option>
+            <option value="2025-05-10">🗓️ 10 Mei 2025 (Arsip Pemantauan Vegetasi &amp; Pesisir)</option>
+            <option value="2024-02-18">🗓️ 18 Feb 2024 (Arsip Dinamika Atmosfer &amp; Vulkanik)</option>
+          </select>
+          <button
+            type="button"
+            onclick="jumpToSection('archiveSection')"
+            class="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-3.5 py-2.5 transition shrink-0"
+          >
+            Lihat Arsip
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANEL HASIL PENCARIAN LANGSUNG (Muncul saat mengetik) -->
+  <section id="searchResultsPanel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="rounded-3xl bg-white border-2 border-emerald-400/60 shadow-vibrant p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Hasil Pencarian Real-Time</span>
+          <h2 id="searchSummaryTitle" class="font-display text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+        </div>
+        <button type="button" onclick="clearGlobalSearch()" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2">
+          Tutup Pencarian ✕
+        </button>
+      </div>
+      <div id="searchResultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 max-h-[440px] overflow-y-auto custom-scrollbar pr-1"></div>
+    </div>
+  </section>
+
+  <!-- NAVIGASI TAB UTAMA -->
+  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+      <button type="button" data-tab="explorer" onclick="switchMainTab('explorer')" class="main-tab-btn active-tab rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition bg-gradient-to-r from-nusantara-navy to-lagoon text-white shadow">
+        🗺️ Peta 9 Wilayah &amp; Citra Inderaja
+      </button>
+      <button type="button" data-tab="directory" onclick="switchMainTab('directory')" class="main-tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700">
+        🏛️ 38 Provinsi, Kota, Pulau &amp; Wilayah
+      </button>
+      <button type="button" data-tab="concepts" onclick="switchMainTab('concepts')" class="main-tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700">
+        🛰️ Dasar Inderaja, 8 Unsur &amp; 5 Geosfer
+      </button>
+      <button type="button" data-tab="quizportals" onclick="switchMainTab('quizportals')" class="main-tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700">
+        🎯 Kuis Interaktif &amp; Geoportal Resmi
+      </button>
+    </div>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== TAB 1: PETA 9 WILAYAH & KANVAS INDERAJA ==================== -->
+    <section id="tab-explorer" class="tab-panel space-y-8">
+
+      <!-- BAGIAN 1 & 2: KANVAS INTERAKTIF MULTI-LAPIS + PETA 9 TITIK NUSANTARA -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- KANVAS REALISTIS INDERAJA & LANDSKAP INDONESIA (7 Kolom) -->
+        <div class="xl:col-span-7 rounded-3xl bg-white border border-slate-200/90 shadow-vibrant overflow-hidden">
+          <!-- Header Kanvas -->
+          <div class="p-4 sm:p-5 bg-gradient-to-r from-nusantara-navy via-nusantara-deep to-teal-900 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-lg bg-emerald-400/20 border border-emerald-300/40 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">KANVAS INTERAKTIF</span>
+                <span id="canvasRegionBadge" class="text-xs font-bold text-amber-300">Raja Ampat &amp; Papua</span>
+              </div>
+              <h2 id="canvasTitle" class="font-display text-lg sm:text-xl font-extrabold mt-1">Simulasi Citra &amp; Landskap Realistis</h2>
+              <p class="text-xs text-sky-200">Sentuh/seret untuk geser, gulir/tombol +/- untuk zoom, dan klik fitur di kanvas untuk mendeteksi spektral.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustCanvasZoom(0.2)" class="h-9 w-9 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-sm transition" title="Perbesar">＋</button>
+              <button type="button" onclick="adjustCanvasZoom(-0.2)" class="h-9 w-9 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-sm transition" title="Perkecil">－</button>
+              <button type="button" onclick="resetCanvasView()" class="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 h-9 transition" title="Reset Pandangan">Reset</button>
+            </div>
+          </div>
+
+          <!-- Pemilih Mode Citra Penginderaan Jarak Jauh -->
+          <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="sensorModeButtons">
+              <button type="button" data-mode="rgb" onclick="setSensorMode('rgb')" class="sensor-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-emerald-600 text-white shadow transition">
+                🌿 RGB Warna Asli
+              </button>
+              <button type="button" data-mode="cir" onclick="setSensorMode('cir')" class="sensor-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-white hover:bg-rose-50 text-slate-700 border border-slate-200 transition">
+                🌺 Inframerah palsu (CIR / NDVI)
+              </button>
+              <button type="button" data-mode="thermal" onclick="setSensorMode('thermal')" class="sensor-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 transition">
+                🔥 Termal &amp; Titik Panas Vulkanik
+              </button>
+              <button type="button" data-mode="bathymetry" onclick="setSensorMode('bathymetry')" class="sensor-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 transition">
+                🌊 Batimetri &amp; Elevasi Medan
+              </button>
+            </div>
+            <span id="zoomReadout" class="text-xs font-mono font-bold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">Zoom: 100%</span>
+          </div>
+
+          <!-- Area Kanvas HTML5 -->
+          <div class="relative w-full h-[330px] sm:h-[390px] bg-slate-950">
+            <canvas id="remoteSensingCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+            <!-- Legenda Spektral Mengambang -->
+            <div id="canvasLegend" class="pointer-events-none absolute bottom-3 left-3 rounded-2xl bg-slate-950/85 backdrop-blur-md text-white px-3.5 py-2.5 border border-white/15 text-[11px] space-y-1 max-w-[260px]"></div>
+            <!-- Koordinat Kursor -->
+            <div id="canvasCoordBadge" class="pointer-events-none absolute top-3 right-3 rounded-xl bg-slate-950/80 text-emerald-300 font-mono text-[11px] px-2.5 py-1 border border-emerald-400/30">
+              Lat/Lon: 0.46°S, 130.52°E
+            </div>
+          </div>
+
+          <!-- Panel Hasil Deteksi Fitur / Wilayah -->
+          <div id="detectionCard" class="p-4 sm:p-5 bg-gradient-to-r from-emerald-50 via-sky-50 to-amber-50 border-t border-slate-200">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-0.5">HASIL DETEKSI CITRA</span>
+                  <span id="detectedFeatureName" class="font-display font-extrabold text-slate-900 text-sm sm:text-base">Kanopi Hutan Hujan Tropis &amp; Lagune Karst</span>
+                </div>
+                <p id="detectedFeatureDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Pantulan kanal Inframerah Dekat (NIR) tinggi menandakan klorofil sehat, sedangkan perairan dangkal bergradasi toska hingga biru tua.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span id="metricNdvi" class="rounded-xl bg-white border border-emerald-200 px-3 py-1.5 font-bold text-emerald-700">NDVI: 0.84</span>
+                <span id="metricTemp" class="rounded-xl bg-white border border-amber-200 px-3 py-1.5 font-bold text-amber-700">Suhu: 28.4°C</span>
+                <span id="metricElev" class="rounded-xl bg-white border border-sky-200 px-3 py-1.5 font-bold text-sky-700">Elevasi: 145 m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PETA 9 WILAYAH INDONESIA & PROFIL ELEVASINYA (5 Kolom) -->
+        <div class="xl:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-white border border-slate-200/90 shadow-vibrant overflow-hidden">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">9 Titik Nusantara</span>
+                <span class="text-xs font-bold">Klik Pin Wilayah</span>
+              </div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold mt-1">Peta Interaktif 9 Wilayah Indonesia</h2>
+              <p class="text-xs text-white/90">Pilih titik dari barat ke timur untuk mengunjungi wilayah dan mendeteksi citranya.</p>
+            </div>
+
+            <!-- Peta Kanvas Interaktif 9 Titik Kepulauan Indonesia -->
+            <div class="relative w-full h-[270px] sm:h-[295px] bg-gradient-to-b from-sky-900 via-blue-950 to-slate-950 p-2">
+              <canvas id="nusantaraMapCanvas" class="w-full h-full rounded-2xl cursor-pointer"></canvas>
+            </div>
+
+            <!-- Daftar Tombol Cepat 9 Wilayah -->
+            <div class="p-3.5 bg-slate-50 border-t border-slate-200">
+              <div id="nineRegionChips" class="grid grid-cols-3 gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Kartu Detail Wilayah Terpilih + Profil Elevasi + Tombol Aksi -->
+          <div id="selectedRegionCard" class="rounded-3xl bg-white border border-slate-200/90 shadow-vibrant p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="regTzBadge" class="rounded-lg bg-nusantara-navy text-amber-300 font-bold text-xs px-2.5 py-0.5">WIT (UTC+9)</span>
+                  <span id="regCoordText" class="text-xs font-mono text-slate-500">0.46°S, 130.52°E</span>
+                </div>
+                <h3 id="regNameTitle" class="font-display text-xl font-extrabold text-slate-900 mt-1">Raja Ampat &amp; Papua Barat Daya</h3>
+                <p id="regProvinceSub" class="text-xs font-semibold text-emerald-700"></p>
+              </div>
+              <span id="regCategoryTag" class="rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1.5">Bahari &amp; Karst</span>
+            </div>
+
+            <p id="regSummary" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+
+            <!-- Grafik Profil Elevasi & Medan Wilayah -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                <span>⛰️ Profil Elevasi &amp; Topografi Lintasan</span>
+                <span id="regMaxElev" class="text-volcano font-mono">Puncak: 420 m</span>
+              </div>
+              <div class="h-24 w-full">
+                <canvas id="elevationProfileCanvas" class="w-full h-full"></canvas>
+              </div>
+            </div>
+
+            <!-- Tombol Kunjungi Wilayah & Deteksi Citra -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="visitSelectedRegion()" class="rounded-2xl bg-gradient-to-r from-nusantara-navy to-lagoon hover:opacity-95 text-white font-bold text-xs sm:text-sm py-3 px-4 shadow transition flex items-center justify-center gap-2">
+                <span>🧭</span>
+                <span>Kunjungi Wilayah</span>
+              </button>
+              <button type="button" onclick="detectSelectedRegionImage()" class="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm py-3 px-4 shadow-glow-emerald transition flex items-center justify-center gap-2">
+                <span>🛰️</span>
+                <span>Deteksi Citra</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARSIP WAKTU & PENGAMATAN HARI INI / SEBELUMNYA -->
+      <div id="archiveSection" class="rounded-3xl bg-white border border-slate-200/90 shadow-vibrant p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Arsip Waktu Pengamatan</span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+              Catatan Kondisi Bumi &amp; Inderaja — <span id="archiveHeadlineDate" class="text-lagoon">12 Desember 2026</span>
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="quickDateButtons"></div>
+        </div>
+
+        <div id="archiveSnapshotGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 38 PROVINSI, KOTA, PULAU & WILAYAH ==================== -->
+    <section id="tab-directory" class="tab-panel hidden space-y-6">
+      <!-- Ringkasan Zona Waktu & Pembagian Wilayah Indonesia -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 shadow-vibrant">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">Zona Waktu</span>
+            <span class="font-mono text-sm font-extrabold">UTC+7</span>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold mt-2">WIB (Waktu Indonesia Barat)</h3>
+          <p class="text-xs sm:text-sm text-emerald-50 mt-1 leading-relaxed">
+            Mencakup Pulau Sumatra, Pulau Jawa, serta provinsi Kalimantan Barat dan Kalimantan Tengah. Pusat aktivitas metropolitan &amp; pertanian intensif.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 shadow-vibrant">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-2.5 py-1 rounded-full">Zona Waktu</span>
+            <span class="font-mono text-sm font-extrabold">UTC+8</span>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold mt-2">WITA (Waktu Indonesia Tengah)</h3>
+          <p class="text-xs sm:text-sm text-amber-50 mt-1 leading-relaxed">
+            Mencakup Pulau Sulawesi, Pulau Bali, Nusa Tenggara (NTB &amp; NTT), serta Kalimantan Timur, Kalimantan Selatan, dan Kalimantan Utara.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-lagoon to-nusantara-navy text-white p-5 shadow-vibrant">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">Zona Waktu</span>
+            <span class="font-mono text-sm font-extrabold">UTC+9</span>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold mt-2">WIT (Waktu Indonesia Timur)</h3>
+          <p class="text-xs sm:text-sm text-sky-100 mt-1 leading-relaxed">
+            Mencakup Kepulauan Maluku, Maluku Utara, dan seluruh wilayah Pulau Papua (Papua, Papua Barat, Papua Barat Daya, Papua Selatan, Papua Tengah, Papua Pegunungan).
+          </p>
+        </div>
+      </div>
+
+      <!-- Pulau-Pulau Utama Indonesia -->
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-vibrant p-5 sm:p-6">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-lagoon">Kepulauan Nusantara</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Pulau-Pulau Utama &amp; Gugusan Kepulauan di Indonesia</h2>
+        </div>
+        <div id="islandsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Direktori 38 Provinsi & Kota-Kota Penting Indonesia -->
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-vibrant p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Administrasi &amp; Perkotaan</span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Direktori 38 Provinsi &amp; Kota Utama Indonesia</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Klik kartu provinsi mana pun untuk melihat kota-kota penting, ibu kota, pulau, dan zona waktunya.</p>
+          </div>
+
+          <!-- Filter Pulau & Zona Waktu -->
+          <div class="flex flex-wrap gap-1.5" id="provinceFilterButtons">
+            <button type="button" data-filter="ALL" onclick="setProvinceFilter('ALL')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-nusantara-navy text-white">Semua (38)</button>
+            <button type="button" data-filter="Sumatra" onclick="setProvinceFilter('Sumatra')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Sumatra</button>
+            <button type="button" data-filter="Jawa" onclick="setProvinceFilter('Jawa')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Jawa</button>
+            <button type="button" data-filter="Kalimantan" onclick="setProvinceFilter('Kalimantan')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Kalimantan</button>
+            <button type="button" data-filter="Sulawesi" onclick="setProvinceFilter('Sulawesi')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Sulawesi</button>
+            <button type="button" data-filter="Bali &amp; Nusa Tenggara" onclick="setProvinceFilter('Bali & Nusa Tenggara')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Bali &amp; Nusra</button>
+            <button type="button" data-filter="Maluku" onclick="setProvinceFilter('Maluku')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Maluku</button>
+            <button type="button" data-filter="Papua" onclick="setProvinceFilter('Papua')" class="prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Papua</button>
+          </div>
+        </div>
+
+        <div id="provincesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DASAR INDERAJA, 8 UNSUR & 5 GEOSFER ==================== -->
+    <section id="tab-concepts" class="tab-panel hidden space-y-8">
+      <!-- 8 Unsur Interpretasi Citra -->
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-vibrant p-5 sm:p-6">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Kunci Interpretasi Citra Inderaja</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">8 Unsur Interpretasi Citra Satelit &amp; Foto Udara</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Panduan lengkap mengenali objek geografi di Indonesia melalui citra penginderaan jarak jauh.</p>
+        </div>
+        <div id="eightElementsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- 5 Lapisan Geosfer Bumi Indonesia -->
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-vibrant p-5 sm:p-6">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Sistem Bumi Indonesia</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">5 Geosfer: Litosfer, Hidrosfer, Atmosfer, Biosfer &amp; Antroposfer</h2>
+        </div>
+        <div id="fiveGeospheresGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KUIS INTERAKTIF & GEOPORTAL RESMI ==================== -->
+    <section id="tab-quizportals" class="tab-panel hidden space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Kuis Geografi & Inderaja Indonesia -->
+        <div class="lg:col-span-7 rounded-3xl bg-white border border-slate-200 shadow-vibrant p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Uji Pemahaman</span>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Kuis Geografi &amp; Inderaja Nusantara</h2>
+            </div>
+            <span id="quizScoreBadge" class="rounded-2xl bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm px-3.5 py-2">Skor: 0 / 5</span>
+          </div>
+
+          <div id="quizContainer" class="space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+            <button type="button" onclick="resetQuiz()" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+              Ulangi Kuis
+            </button>
+            <p id="quizFeedbackSummary" class="text-xs sm:text-sm font-semibold text-emerald-700"></p>
+          </div>
+        </div>
+
+        <!-- Geoportal Resmi Indonesia -->
+        <div class="lg:col-span-5 rounded-3xl bg-white border border-slate-200 shadow-vibrant p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-lagoon">Referensi Resmi</span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Geoportal &amp; Lembaga Data Indonesia</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Tautan langsung menuju sumber geospasial, cuaca/iklim, dan kebencanaan resmi nasional.</p>
+          </div>
+          <div id="officialPortalsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOLKIT TAUTAN PUBLIK & BERBAGI (SELALU TERSEDIA / MUDAH DIAKSES) ==================== -->
+    <section id="sharingToolkitSection" class="rounded-3xl bg-gradient-to-br from-nusantara-navy via-nusantara-deep to-slate-900 text-white border border-white/15 shadow-vibrant p-5 sm:p-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 px-3 py-1 text-xs font-bold text-emerald-200">
+              <span>🚀</span>
+              <span>Toolkit Tautan Publik &amp; Berbagi — by:Azril</span>
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Bagikan Portal GeoNusantara Atlas ke Teman &amp; Komunitas</h2>
+            <p class="text-xs sm:text-sm text-sky-200 leading-relaxed">
+              Atur slug atau parameter wilayah/tanggal, salin pesan undangan dalam satu klik, atau unggah file ini sebagai <code class="text-amber-300 font-mono">index.html</code> ke Netlify Drop maupun GitHub Pages agar bisa diakses publik.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="shareSlugInput" class="block text-xs font-bold text-sky-200 mb-1">Slug / Label Kunjungan</label>
+              <input
+                id="shareSlugInput"
+                type="text"
+                value="azril-nusantara-2026"
+                oninput="updateShareBuilder()"
+                class="w-full rounded-xl bg-white/10 border border-white/20 focus:border-emerald-400 focus:outline-none px-3.5 py-2 text-xs sm:text-sm text-white"
+              />
+            </div>
+            <div>
+              <label for="shareBaseUrlInput" class="block text-xs font-bold text-sky-200 mb-1">Alamat Dasar Web Publik</label>
+              <input
+                id="shareBaseUrlInput"
+                type="text"
+                value="https://geonusantara-azril.netlify.app/"
+                oninput="updateShareBuilder()"
+                class="w-full rounded-xl bg-white/10 border border-white/20 focus:border-emerald-400 focus:outline-none px-3.5 py-2 text-xs sm:text-sm text-white font-mono"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="generatedShareUrl" class="block text-xs font-bold text-amber-300 mb-1">Tautan Publik Terbentuk</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="generatedShareUrl"
+                type="text"
+                readonly
+                class="flex-1 rounded-xl bg-slate-950/80 border border-emerald-400/40 px-3.5 py-2.5 text-xs sm:text-sm font-mono text-emerald-300"
+              />
+              <button type="button" onclick="copyShareLink()" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 transition shrink-0">
+                Salin Tautan
+              </button>
+              <button type="button" onclick="copyInviteText()" class="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 transition shrink-0">
+                Salin Undangan
+              </button>
+              <button type="button" onclick="openShareModal()" class="rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition shrink-0">
+                Pratinjau
+              </button>
+            </div>
+          </div>
+
+          <!-- Panduan Hosting Cepat -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 text-xs text-sky-100 space-y-1.5">
+            <p class="font-bold text-amber-300">Checklist Publikasi Instan (Gratis):</p>
+            <p>1. Simpan kode ini sebagai <span class="font-mono text-white">index.html</span> di satu folder.</p>
+            <p>2. <strong>Netlify Drop:</strong> Seret folder/file <span class="font-mono text-white">index.html</span> ke situs Netlify Drop untuk mendapat tautan HTTPS publik instan.</p>
+            <p>3. <strong>GitHub Pages:</strong> Unggah <span class="font-mono text-white">index.html</span> ke repositori publik lalu aktifkan Pages dari branch <span class="font-mono text-white">main</span>.</p>
+          </div>
+        </div>
+
+        <!-- QR Code Lokal Berbasis Canvas -->
+        <div class="lg:col-span-5 rounded-2xl bg-white text-slate-900 p-5 flex flex-col items-center justify-center text-center shadow-xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Kode QR Kunjungan</span>
+          <p class="text-xs text-slate-500 mt-0.5 mb-3">Pindai pola kode untuk membuka tautan portal</p>
+          <div class="p-3 rounded-2xl bg-slate-50 border-2 border-slate-200">
+            <canvas id="qrMatrixCanvas" width="176" height="176" class="w-40 h-40 sm:w-44 sm:h-44"></canvas>
+          </div>
+          <p id="qrCaptionText" class="mt-3 text-[11px] font-mono text-slate-600 break-all max-w-xs"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PRATINJAU BERBAGI -->
+  <div id="sharePreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Pratinjau Kartu Berbagi</span>
+          <h3 class="font-display text-lg font-extrabold">GeoNusantara Atlas &amp; Inderaja 2026 — by:Azril</h3>
+        </div>
+        <button type="button" onclick="closeShareModal()" class="h-8 w-8 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-r from-nusantara-navy to-lagoon text-white p-4 space-y-1.5">
+        <p class="text-xs font-bold text-amber-300">by:Azril • Eksplorasi Bumi Indonesia</p>
+        <p id="modalPreviewTitle" class="font-display text-base font-extrabold"></p>
+        <p id="modalPreviewDesc" class="text-xs text-sky-100"></p>
+        <p id="modalPreviewUrl" class="text-[11px] font-mono text-emerald-300 pt-1 break-all"></p>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2">
+        <button type="button" onclick="copyInviteText()" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-2">
+          Salin Pesan Undangan
+        </button>
+        <button type="button" onclick="closeShareModal()" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm px-4 py-2">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER DENGAN IDENTITAS by:Azril -->
+  <footer class="bg-nusantara-navy text-sky-100 border-t border-white/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="space-y-1 text-center sm:text-left">
+        <p class="font-display text-base font-extrabold text-white">
+          GeoNusantara Atlas &amp; Inderaja 2026 <span class="text-amber-300">• by:Azril</span>
+        </p>
+        <p class="text-xs text-sky-300">
+          Portal pembelajaran geografi Indonesia, 38 provinsi, pulau, zona waktu, dan simulasi penginderaan jarak jauh.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="rounded-full bg-white/10 px-3 py-1 font-semibold text-emerald-300">Fokus: Indonesia</span>
+        <span class="rounded-full bg-white/10 px-3 py-1 font-semibold text-amber-300">Kreator: by:Azril</span>
+        <span id="footerDateLabel" class="rounded-full bg-white/10 px-3 py-1 font-semibold text-sky-200">12 Des 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APLIKASI ==================== -->
+  <script>
+    // =========================================================================
+    // 1. BASIS DATA LENGKAP (9 WILAYAH, ARSIP WAKTU, 38 PROVINSI, PULAU, DLL)
+    // =========================================================================
+    const NINE_REGIONS = [
+      {
+        id: 'aceh-sumatra',
+        name: 'Aceh & Pesisir Barat Sumatra',
+        shortName: 'Aceh & Sumatra',
+        tz: 'WIB (UTC+7)',
+        coords: '5.55°N, 95.32°E',
+        xNorm: 0.12,
+        yNorm: 0.27,
+        category: 'Pesisir, Vulkanik & Hutan',
+        summary: 'Pertemuan Lempeng Indo-Australia dan Eurasia yang membentuk garis pantai berliku, rawa gambut, pegunungan Bukit Barisan, dan hutan hujan lebat.',
+        ndvi: '0.82',
+        temp: '27.8°C',
+        elevMax: '1.850 m',
+        profile: [12, 45, 220, 980, 1850, 1240, 480, 95, 18],
+        featureName: 'Gugusan Bukit Barisan & Teluk Pesisir Barat',
+        featureDesc: 'Pola punggungan memanjang sejajar pantai dengan kanopi hijau rapat dan muara aluvial yang subur.'
+      },
+      {
+        id: 'jabodetabek-jabar',
+        name: 'Jabodetabek & Jawa Barat',
+        shortName: 'Jabodetabek',
+        tz: 'WIB (UTC+7)',
+        coords: '6.21°S, 106.85°E',
+        xNorm: 0.29,
+        yNorm: 0.72,
+        category: 'Megapolitan & Dataran Vulkanik',
+        summary: 'Kawasan perkotaan terpadat di Indonesia yang berbatasan langsung dengan Teluk Jakarta di utara serta dataran tinggi vulkanik dan perkebunan teh di selatan.',
+        ndvi: '0.41',
+        temp: '31.4°C',
+        elevMax: '2.190 m',
+        profile: [5, 18, 65, 180, 540, 1250, 2190, 1120, 320],
+        featureName: 'Koridor Urban Pesisir & Lereng Vulkanik Selatan',
+        featureDesc: 'Kontras jelas antara kepadatan atap bangunan/jalan beraspal dengan sabuk hijau pegunungan dan daerah tangkapan air.'
+      },
+      {
+        id: 'jateng-merapi',
+        name: 'Jawa Tengah & Kompleks Merapi',
+        shortName: 'Jateng & Merapi',
+        tz: 'WIB (UTC+7)',
+        coords: '7.54°S, 110.45°E',
+        xNorm: 0.36,
+        yNorm: 0.76,
+        category: 'Strato-Vulkano & Agro-Ekologi',
+        summary: 'Wilayah dengan kerucut gunung api aktif Merapi-Merbabu, lembah aluvial subur, sawah berteras, dan bentang budaya Jawa yang kaya.',
+        ndvi: '0.67',
+        temp: '29.2°C',
+        elevMax: '2.968 m',
+        profile: [35, 140, 410, 960, 1850, 2968, 1420, 520, 110],
+        featureName: 'Kawah & Aliran Piroklastik / Lahar Gunung Api',
+        featureDesc: 'Puncak kerucut dengan anomali suhu tinggi dan alur lembah radial yang menyalurkan material vulkanik.'
+      },
+      {
+        id: 'bali-nusra',
+        name: 'Bali & Kepulauan Nusa Tenggara',
+        shortName: 'Bali & Nusra',
+        tz: 'WITA (UTC+8)',
+        coords: '8.34°S, 115.09°E',
+        xNorm: 0.46,
+        yNorm: 0.80,
+        category: 'Pulau Vulkanik & Savana Tropis',
+        summary: 'Deretan pulau dari Bali hingga Nusa Tenggara dengan gunung api megah, terasering subak, serta peralihan menuju iklim kering dan sabana di timur.',
+        ndvi: '0.58',
+        temp: '30.1°C',
+        elevMax: '3.142 m',
+        profile: [10, 120, 580, 1650, 3142, 1290, 340, 190, 45],
+        featureName: 'Kaldera Vulkanik, Terasering & Pesisir Karang',
+        featureDesc: 'Kombinasi lereng teras berpola kontur rapi, danau kawah, serta garis pantai berterumbu karang.'
+      },
+      {
+        id: 'kalimantan',
+        name: 'Kalimantan & Kawasan Sungai Besar',
+        shortName: 'Kalimantan',
+        tz: 'WIB / WITA',
+        coords: '0.78°N, 114.25°E',
+        xNorm: 0.45,
+        yNorm: 0.43,
+        category: 'Sungai Meander & Hutan Rawa',
+        summary: 'Pulau luas dengan jaringan sungai berkelok (meander), hutan hujan tropis, lahan basah, serta gugusan perbukitan pedalaman Schwaner dan Muller.',
+        ndvi: '0.86',
+        temp: '28.9°C',
+        elevMax: '1.620 m',
+        profile: [15, 32, 48, 85, 240, 620, 1620, 740, 120],
+        featureName: 'Sungai Meander & Hutan Kanopi Luas',
+        featureDesc: 'Kelokan sungai berair kecokelatan/sedimen di tengah hamparan vegetasi lebat dengan nilai kehijauan tinggi.'
+      },
+      {
+        id: 'sulawesi',
+        name: 'Sulawesi & Teluk Tomini',
+        shortName: 'Sulawesi',
+        tz: 'WITA (UTC+8)',
+        coords: '1.49°S, 121.45°E',
+        xNorm: 0.59,
+        yNorm: 0.47,
+        category: 'Semenanjung Tektonik & Teluk Dalam',
+        summary: 'Bentuk empat lengan khas hasil dinamika tektonik kompleks yang mengapit teluk-teluk dalam seperti Teluk Tomini, Teluk Bone, dan Teluk Tolo.',
+        ndvi: '0.79',
+        temp: '28.7°C',
+        elevMax: '2.800 m',
+        profile: [8, 220, 890, 1940, 2800, 920, 14, 650, 18],
+        featureName: 'Semenanjung Pegunungan & Perairan Teluk Dalam',
+        featureDesc: 'Topografi curam berdekatan dengan laut dalam sehingga gradasi kedalaman dan bayangan lereng tampak tegas.'
+      },
+      {
+        id: 'maluku',
+        name: 'Kepulauan Maluku & Laut Banda',
+        shortName: 'Maluku',
+        tz: 'WIT (UTC+9)',
+        coords: '3.70°S, 128.18°E',
+        xNorm: 0.72,
+        yNorm: 0.56,
+        category: 'Kepulauan Rempah & Laut Dalam',
+        summary: 'Gugusan pulau vulkanik dan karang di tengah perairan dalam Laut Banda dan Laut Seram yang kaya biodiversitas laut dan sejarah maritim.',
+        ndvi: '0.76',
+        temp: '28.2°C',
+        elevMax: '1.750 m',
+        profile: [6, 150, 780, 1750, 640, 12, 40, 820, 10],
+        featureName: 'Pulau Gunung Api Kecil & Palung Laut Dalam',
+        featureDesc: 'Pulau berkerucut di tengah laut biru pekat dengan paparan terumbu dangkal berwarna cerah di tepinya.'
+      },
+      {
+        id: 'raja-ampat-papua',
+        name: 'Raja Ampat & Papua',
+        shortName: 'Raja Ampat & Papua',
+        tz: 'WIT (UTC+9)',
+        coords: '0.46°S, 130.52°E',
+        xNorm: 0.87,
+        yNorm: 0.55,
+        category: 'Karst Bahari & Pegunungan Salju Tropis',
+        summary: 'Memadukan gugusan pulau karst dan laguna biru jernih Raja Ampat hingga barisan pegunungan tinggi Papua yang megah dan penuh keanekaragaman hayati.',
+        ndvi: '0.88',
+        temp: '27.9°C',
+        elevMax: '4.520 m',
+        profile: [10, 95, 420, 145, 1380, 2950, 4520, 2100, 350],
+        featureName: 'Gugusan Karst Lagune & Puncak Pegunungan Tinggi',
+        featureDesc: 'Perpaduan air laut jernih bergradasi pirus-biru tua, gugusan pulau batu kapur, dan hutan tropis yang sangat lebat.'
+      },
+      {
+        id: 'natuna-kepri',
+        name: 'Natuna & Kepulauan Riau',
+        shortName: 'Natuna & Kepri',
+        tz: 'WIB (UTC+7)',
+        coords: '3.94°N, 108.38°E',
+        xNorm: 0.25,
+        yNorm: 0.24,
+        category: 'Kepulauan Terluar & Paparan Sunda',
+        summary: 'Gugusan pulau strategis di bagian utara Paparan Sunda dengan batuan granit, perairan jernih, angin muson kuat, dan jalur pelayaran penting.',
+        ndvi: '0.73',
+        temp: '28.5°C',
+        elevMax: '959 m',
+        profile: [5, 85, 360, 959, 410, 55, 12, 240, 8],
+        featureName: 'Pulau Granit Paparan Sunda & Arus Laut Utara',
+        featureDesc: 'Bentang pulau-pulau kecil dengan pantai berbatu granit, vegetasi pesisir, dan dinamika gelombang laut.'
+      }
+    ];
+
+    const ARCHIVE_SNAPSHOTS = {
+      '2026-12-12': {
+        label: '12 Desember 2026 (Hari Ini)',
+        items: [
+          {
+            badge: 'Atmosfer & Awan',
+            title: 'Penguatan Monsun Barat & Tutupan Awan Konvektif',
+            detail: 'Pada 12 Desember 2026, aliran massa udara basah dari barat laut membawa pertumbuhan awan hujan di sebagian Sumatra, Jawa, Kalimantan, dan Papua.',
+            tagColor: 'bg-sky-100 text-sky-800'
+          },
+          {
+            badge: 'Biosfer / Vegetasi',
+            title: 'Indeks Kehijauan (NDVI) Tinggi di Hutan Tropis',
+            detail: 'Pasokan hujan rutin menjaga kelembapan tanah dan tingkat kehijauan tajuk hutan hujan di Kalimantan serta Papua tetap optimal.',
+            tagColor: 'bg-emerald-100 text-emerald-800'
+          },
+          {
+            badge: 'Litosfer & Hidrosfer',
+            title: 'Pemantauan Gunung Api & Pasang Surut Pesisir',
+            detail: 'Citra termal dan batimetri memantau anomali kawah aktif serta dinamika arus pasang purnama di perairan dangkal Nusantara.',
+            tagColor: 'bg-amber-100 text-amber-800'
+          }
+        ]
+      },
+      '2026-11-24': {
+        label: '24 November 2026',
+        items: [
+          {
+            badge: 'Peralihan Musim',
+            title: 'Pancaroba Menuju Musim Hujan',
+            detail: 'Terjadi peningkatan hujan lokal pada sore hingga malam hari serta aktivitas petir di wilayah kepulauan bagian barat dan tengah.',
+            tagColor: 'bg-indigo-100 text-indigo-800'
+          },
+          {
+            badge: 'Hidrosfer',
+            title: 'Suhu Permukaan Laut Hangat di Perairan Tropis',
+            detail: 'Suhu muka laut berkisar 28–30°C mendukung penguapan tinggi dan sirkulasi awan di sekitar Selat Karimata hingga Laut Banda.',
+            tagColor: 'bg-cyan-100 text-cyan-800'
+          },
+          {
+            badge: 'Antroposfer',
+            title: 'Awal Masa Tanam & Pengelolaan Daerah Aliran Sungai',
+            detail: 'Ketersediaan air permukaan mulai meningkat untuk irigasi pertanian dan pengisian waduk di pulau-pulau berpenduduk padat.',
+            tagColor: 'bg-emerald-100 text-emerald-800'
+          }
+        ]
+      },
+      '2026-08-17': {
+        label: '17 Agustus 2026',
+        items: [
+          {
+            badge: 'Musim Kemarau',
+            title: 'Dominasi Angin Timuran & Langit Lebih Cerah',
+            detail: 'Tutupan awan cenderung lebih tipis di sejumlah wilayah selatan ekuator sehingga pengamatan optik permukaan bumi lebih jelas.',
+            tagColor: 'bg-amber-100 text-amber-800'
+          },
+          {
+            badge: 'Biosfer',
+            title: 'Perbedaan Kehijauan antara Hutan Rawa & Savana',
+            detail: 'Citra CIR mempertegas perbedaan vegetasi hijau pekat di hutan tropis basah dengan padang rumput/savana yang lebih mengering.',
+            tagColor: 'bg-lime-100 text-lime-800'
+          },
+          {
+            badge: 'Bahari',
+            title: 'Upwelling & Dinamika Arus Lintas Indonesia (Arlindo)',
+            detail: 'Angin tenggara-timur memicu naiknya massa air dingin di beberapa perairan timur Nusantara yang kaya nutrien.',
+            tagColor: 'bg-blue-100 text-blue-800'
+          }
+        ]
+      },
+      '2025-05-10': {
+        label: '10 Mei 2025',
+        items: [
+          {
+            badge: 'Arsip Citra',
+            title: 'Rekam Jejak Garis Pantai & Delta Muara',
+            detail: 'Perbandingan multitemporal memperlihatkan sedimentasi muara sungai serta dinamika mangrove di kawasan pesisir.',
+            tagColor: 'bg-teal-100 text-teal-800'
+          },
+          {
+            badge: 'Topografi',
+            title: 'Analisis Lereng & Kerawanan Longsor',
+            detail: 'Data ketinggian digital (DEM) membantu memetakan kemiringan lereng curam di wilayah perbukitan dan pegunungan.',
+            tagColor: 'bg-orange-100 text-orange-800'
+          },
+          {
+            badge: 'Perkotaan',
+            title: 'Pola Pertumbuhan Ruang & Ruang Terbuka Hijau',
+            detail: 'Citra resolusi menengah menunjukkan ekspansi permukiman dan pentingnya koridor hijau kota.',
+            tagColor: 'bg-rose-100 text-rose-800'
+          }
+        ]
+      },
+      '2024-02-18': {
+        label: '18 Februari 2024',
+        items: [
+          {
+            badge: 'Arsip Atmosfer',
+            title: 'Awan Konvektif Tebal di Puncak Musim Hujan',
+            detail: 'Citra inframerah termal awan mendeteksi puncak awan dingin yang menandakan hujan lebat berdurasi signifikan.',
+            tagColor: 'bg-sky-100 text-sky-800'
+          },
+          {
+            badge: 'Hidrologi',
+            title: 'Debit Sungai & Genangan Dataran Rendah',
+            detail: 'Pemantauan wilayah dataran banjir membantu melihat luasan genangan sementara di sekitar bantaran sungai besar.',
+            tagColor: 'bg-cyan-100 text-cyan-800'
+          },
+          {
+            badge: 'Vulkanologi',
+            title: 'Pemantauan Kawah & Sebaran Abu',
+            detail: 'Kombinasi band spektral memantau perubahan permukaan kawah serta arah angin di lapisan atmosfer bawah.',
+            tagColor: 'bg-red-100 text-red-800'
+          }
+        ]
+      }
+    };
+
+    const ISLANDS_DATA = [
+      {
+        name: 'Pulau Sumatra',
+        tz: 'WIB',
+        provincesCount: '10 Provinsi',
+        highlights: 'Bukit Barisan, Danau Toba, Selat Malaka, hutan hujan & rawa gambut luas.',
+        majorCities: 'Banda Aceh, Medan, Padang, Pekanbaru, Batam, Jambi, Palembang, Bandar Lampung'
+      },
+      {
+        name: 'Pulau Jawa',
+        tz: 'WIB',
+        provincesCount: '6 Provinsi',
+        highlights: 'Padat penduduk, deretan gunung api strato, dataran aluvial subur, pusat ekonomi & pemerintahan.',
+        majorCities: 'Jakarta, Bandung, Bekasi, Depok, Bogor, Semarang, Yogyakarta, Surakarta, Surabaya, Malang'
+      },
+      {
+        name: 'Pulau Kalimantan',
+        tz: 'WIB, WITA',
+        provincesCount: '5 Provinsi',
+        highlights: 'Sungai Kapuas, Mahakam & Barito, hutan tropis, lahan basah, dan kawasan IKN Nusantara.',
+        majorCities: 'Pontianak, Singkawang, Palangka Raya, Banjarmasin, Banjarbaru, Samarinda, Balikpapan, Tarakan'
+      },
+      {
+        name: 'Pulau Sulawesi',
+        tz: 'WITA',
+        provincesCount: '6 Provinsi',
+        highlights: 'Empat semenanjung unik, danau tektonik (Towuti, Matano, Poso), Teluk Tomini & Bone.',
+        majorCities: 'Manado, Bitung, Gorontalo, Palu, Mamuju, Makassar, Parepare, Kendari, Baubau'
+      },
+      {
+        name: 'Bali & Kepulauan Nusa Tenggara',
+        tz: 'WITA',
+        provincesCount: '3 Provinsi',
+        highlights: 'Gunung Agung & Rinjani, sistem subak, Pulau Komodo, sabana & perbukitan kering.',
+        majorCities: 'Denpasar, Mataram, Bima, Kupang, Labuan Bajo, Maumere'
+      },
+      {
+        name: 'Kepulauan Maluku & Pulau Papua',
+        tz: 'WIT',
+        provincesCount: '11 Provinsi (2 Maluku + 6 Papua + sekitarnya)',
+        highlights: 'Laut Banda dalam, gugusan karst Raja Ampat, Pegunungan Jayawijaya & keanekaragaman hayati tinggi.',
+        majorCities: 'Ambon, Ternate, Tidore, Sorong, Manokwari, Jayapura, Timika, Merauke, Nabire, Wamena'
+      }
+    ];
+
+    // 38 Provinsi Resmi Indonesia beserta Ibu Kota, Pulau/Wilayah, Zona Waktu, dan Kota Penting
+    const PROVINCES_38 = [
+      { name: 'Aceh', capital: 'Banda Aceh', island: 'Sumatra', tz: 'WIB', cities: ['Banda Aceh', 'Lhokseumawe', 'Langsa', 'Sabang', 'Meulaboh'] },
+      { name: 'Sumatera Utara', capital: 'Medan', island: 'Sumatra', tz: 'WIB', cities: ['Medan', 'Binjai', 'Pematangsiantar', 'Sibolga', 'Tanjungbalai', 'Padangsidimpuan'] },
+      { name: 'Sumatera Barat', capital: 'Padang', island: 'Sumatra', tz: 'WIB', cities: ['Padang', 'Bukittinggi', 'Payakumbuh', 'Padang Panjang', 'Solok', 'Sawahlunto'] },
+      { name: 'Riau', capital: 'Pekanbaru', island: 'Sumatra', tz: 'WIB', cities: ['Pekanbaru', 'Dumai', 'Siak Sri Indrapura', 'Bengkalis'] },
+      { name: 'Kepulauan Riau', capital: 'Tanjungpinang', island: 'Sumatra', tz: 'WIB', cities: ['Tanjungpinang', 'Batam', 'Ranai (Natuna)', 'Bintan'] },
+      { name: 'Jambi', capital: 'Jambi', island: 'Sumatra', tz: 'WIB', cities: ['Jambi', 'Sungai Penuh', 'Muara Bungo'] },
+      { name: 'Sumatera Selatan', capital: 'Palembang', island: 'Sumatra', tz: 'WIB', cities: ['Palembang', 'Lubuklinggau', 'Prabumulih', 'Pagar Alam'] },
+      { name: 'Kepulauan Bangka Belitung', capital: 'Pangkalpinang', island: 'Sumatra', tz: 'WIB', cities: ['Pangkalpinang', 'Tanjung Pandan', 'Sungailiat'] },
+      { name: 'Bengkulu', capital: 'Bengkulu', island: 'Sumatra', tz: 'WIB', cities: ['Bengkulu', 'Curup', 'Argamakmur'] },
+      { name: 'Lampung', capital: 'Bandar Lampung', island: 'Sumatra', tz: 'WIB', cities: ['Bandar Lampung', 'Metro', 'Kalianda', 'Kotabumi'] },
+
+      { name: 'DKI Jakarta', capital: 'Jakarta', island: 'Jawa', tz: 'WIB', cities: ['Jakarta Pusat', 'Jakarta Utara', 'Jakarta Barat', 'Jakarta Selatan', 'Jakarta Timur'] },
+      { name: 'Banten', capital: 'Serang', island: 'Jawa', tz: 'WIB', cities: ['Serang', 'Tangerang', 'Tangerang Selatan', 'Cilegon', 'Pandeglang', 'Rangkasbitung'] },
+      { name: 'Jawa Barat', capital: 'Bandung', island: 'Jawa', tz: 'WIB', cities: ['Bandung', 'Bekasi', 'Depok', 'Bogor', 'Cirebon', 'Tasikmalaya', 'Sukabumi', 'Cimahi'] },
+      { name: 'Jawa Tengah', capital: 'Semarang', island: 'Jawa', tz: 'WIB', cities: ['Semarang', 'Surakarta (Solo)', 'Magelang', 'Salatiga', 'Pekalongan', 'Tegal', 'Purwokerto'] },
+      { name: 'DI Yogyakarta', capital: 'Yogyakarta', island: 'Jawa', tz: 'WIB', cities: ['Yogyakarta', 'Sleman', 'Bantul', 'Wonosari', 'Wates'] },
+      { name: 'Jawa Timur', capital: 'Surabaya', island: 'Jawa', tz: 'WIB', cities: ['Surabaya', 'Malang', 'Kediri', 'Blitar', 'Madiun', 'Probolinggo', 'Pasuruan', 'Banyuwangi'] },
+
+      { name: 'Kalimantan Barat', capital: 'Pontianak', island: 'Kalimantan', tz: 'WIB', cities: ['Pontianak', 'Singkawang', 'Ketapang', 'Sintang'] },
+      { name: 'Kalimantan Tengah', capital: 'Palangka Raya', island: 'Kalimantan', tz: 'WIB', cities: ['Palangka Raya', 'Sampit', 'Pangkalan Bun'] },
+      { name: 'Kalimantan Selatan', capital: 'Banjarbaru', island: 'Kalimantan', tz: 'WITA', cities: ['Banjarbaru', 'Banjarmasin', 'Martapura', 'Kotabaru'] },
+      { name: 'Kalimantan Timur', capital: 'Samarinda', island: 'Kalimantan', tz: 'WITA', cities: ['Samarinda', 'Balikpapan', 'Bontang', 'Tenggarong'] },
+      { name: 'Kalimantan Utara', capital: 'Tanjung Selor', island: 'Kalimantan', tz: 'WITA', cities: ['Tanjung Selor', 'Tarakan', 'Nunukan'] },
+
+      { name: 'Sulawesi Utara', capital: 'Manado', island: 'Sulawesi', tz: 'WITA', cities: ['Manado', 'Bitung', 'Tomohon', 'Kotamobagu'] },
+      { name: 'Gorontalo', capital: 'Gorontalo', island: 'Sulawesi', tz: 'WITA', cities: ['Gorontalo', 'Limboto', 'Tilamuta'] },
+      { name: 'Sulawesi Tengah', capital: 'Palu', island: 'Sulawesi', tz: 'WITA', cities: ['Palu', 'Luwuk', 'Poso', 'Tolitoli'] },
+      { name: 'Sulawesi Barat', capital: 'Mamuju', island: 'Sulawesi', tz: 'WITA', cities: ['Mamuju', 'Polewali', 'Majene'] },
+      { name: 'Sulawesi Selatan', capital: 'Makassar', island: 'Sulawesi', tz: 'WITA', cities: ['Makassar', 'Parepare', 'Palopo', 'Watampone'] },
+      { name: 'Sulawesi Tenggara', capital: 'Kendari', island: 'Sulawesi', tz: 'WITA', cities: ['Kendari', 'Baubau', 'Kolaka', 'Raha'] },
+
+      { name: 'Bali', capital: 'Denpasar', island: 'Bali & Nusa Tenggara', tz: 'WITA', cities: ['Denpasar', 'Singaraja', 'Tabanan', 'Gianyar', 'Mangupura'] },
+      { name: 'Nusa Tenggara Barat', capital: 'Mataram', island: 'Bali & Nusa Tenggara', tz: 'WITA', cities: ['Mataram', 'Bima', 'Sumbawa Besar', 'Praya'] },
+      { name: 'Nusa Tenggara Timur', capital: 'Kupang', island: 'Bali & Nusa Tenggara', tz: 'WITA', cities: ['Kupang', 'Labuan Bajo', 'Ende', 'Maumere', 'Waingapu'] },
+
+      { name: 'Maluku', capital: 'Ambon', island: 'Maluku', tz: 'WIT', cities: ['Ambon', 'Tual', 'Masohi', 'Namlea'] },
+      { name: 'Maluku Utara', capital: 'Sofifi', island: 'Maluku', tz: 'WIT', cities: ['Sofifi', 'Ternate', 'Tidore Kepulauan', 'Tobelo'] },
+
+      { name: 'Papua', capital: 'Jayapura', island: 'Papua', tz: 'WIT', cities: ['Jayapura', 'Sentani', 'Biak', 'Serui'] },
+      { name: 'Papua Barat', capital: 'Manokwari', island: 'Papua', tz: 'WIT', cities: ['Manokwari', 'Fakfak', 'Kaimana', 'Bintuni'] },
+      { name: 'Papua Barat Daya', capital: 'Sorong', island: 'Papua', tz: 'WIT', cities: ['Sorong', 'Aimas', 'Waisai'] },
+      { name: 'Papua Selatan', capital: 'Merauke', island: 'Papua', tz: 'WIT', cities: ['Merauke', 'Tanah Merah', 'Kepi'] },
+      { name: 'Papua Tengah', capital: 'Nabire', island: 'Papua', tz: 'WIT', cities: ['Nabire', 'Timika', 'Enarotali'] },
+      { name: 'Papua Pegunungan', capital: 'Wamena', island: 'Papua', tz: 'WIT', cities: ['Wamena', 'Elelim', 'Tiom'] }
+    ];
+
+    const EIGHT_ELEMENTS = [
+      { title: '1. Rona / Warna', icon: '🎨', desc: 'Tingkat kecerahan atau pantulan spektral objek. Air jernih tampak gelap/biru tua, pasir terang, dan vegetasi sehat tampak hijau pada RGB atau merah terang pada CIR.' },
+      { title: '2. Ukuran', icon: '📏', desc: 'Dimensi panjang, lebar, luas, dan tinggi objek. Membantu membedakan lapangan olahraga, pabrik besar, rumah warga, atau jalan tol dengan jalan desa.' },
+      { title: '3. Bentuk', icon: '📐', desc: 'Konfigurasi kerangka objek. Gunung api berkerucut, delta sungai berbentuk kipas/segitiga, dan stadion berbentuk oval atau lingkaran.' },
+      { title: '4. Tekstur', icon: '🌾', desc: 'Frekuensi perubahan rona pada citra. Hutan berkanopi kasar/belang-belang, sedangkan hamparan sawah tergenang atau permukaan laut tenang cenderung halus.' },
+      { title: '5. Pola', icon: '🧩', desc: 'Susunan keruangan yang berulang atau teratur. Perkebunan teratur berbaris, permukiman terencana, dan aliran sungai dendritik atau radial.' },
+      { title: '6. Tinggi & Bayangan', icon: '🌤️', desc: 'Bayangan memberi petunjuk tinggi relatif objek (menara, tebing, gunung api) serta arah datangnya sinar matahari saat perekaman.' },
+      { title: '7. Situs', icon: '📍', desc: 'Letak relatif objek terhadap lingkungan sekitarnya. Hutan bakau berada di pesisir berlumpur, sedangkan perkebunan teh berada di lereng sejuk.' },
+      { title: '8. Asosiasi', icon: '🔗', desc: 'Keterkaitan antara satu objek dan objek lain. Stasiun/terminal sering berasosiasi dengan jaringan jalan dan pusat aktivitas warga.' }
+    ];
+
+    const FIVE_GEOSPHERES = [
+      { title: 'Litosfer', icon: '🏔️', color: 'border-orange-300 bg-orange-50/60', desc: 'Lapisan batuan dan kulit bumi di Indonesia: busur gunung api Ring of Fire, patahan aktif, karst, tanah vulkanik subur, serta sumber daya geologi.' },
+      { title: 'Hidrosfer', icon: '🌊', color: 'border-sky-300 bg-sky-50/60', desc: 'Seluruh massa air di wilayah kepulauan: laut territorial dan ZEE, terumbu karang Segitiga Karang, danau tektonik/vulkanik, sungai, serta air tanah.' },
+      { title: 'Atmosfer', icon: '🌦️', color: 'border-indigo-300 bg-indigo-50/60', desc: 'Lapisan udara dan dinamika iklim tropis Indonesia: Monsun Barat & Timur, pergerakan Intertropical Convergence Zone (ITCZ), curah hujan, dan awan.' },
+      { title: 'Biosfer', icon: '🦜', color: 'border-emerald-300 bg-emerald-50/60', desc: 'Kehidupan flora dan fauna: hutan hujan tropis, mangrove, padang lamun, serta spesies endemik di zona Asiatis, Peralihan (Wallacea), dan Australis.' },
+      { title: 'Antroposfer', icon: '🏙️', color: 'border-rose-300 bg-rose-50/60', desc: 'Dinamika manusia dan budayanya: persebaran penduduk, kota metropolitan, pertanian sawah & perkebunan, pelayaran antarpulau, serta mitigasi bencana.' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Pada citra Inframerah palsu (CIR), vegetasi berdaun sehat dengan klorofil tinggi umumnya tampak berwarna...',
+        options: ['Merah / kemerahan cerah', 'Hitam pekat seperti aspal', 'Abu-abu polos tanpa gradasi'],
+        correct: 0,
+        explain: 'Daun sehat memantulkan energi Inframerah Dekat (NIR) sangat kuat sehingga pada komposit CIR tampak kemerahan cerah.'
+      },
+      {
+        q: '2. Wilayah manakah yang termasuk zona waktu WITA (UTC+8)?',
+        options: ['Aceh dan Sumatera Barat', 'Sulawesi, Bali, dan Kalimantan Timur', 'Papua dan Maluku'],
+        correct: 1,
+        explain: 'WITA mencakup Pulau Sulawesi, Bali, Nusa Tenggara, serta Kalimantan Timur, Kalimantan Selatan, dan Kalimantan Utara.'
+      },
+      {
+        q: '3. Berapa jumlah provinsi resmi di Indonesia saat ini?',
+        options: ['34 provinsi', '37 provinsi', '38 provinsi'],
+        correct: 2,
+        explain: 'Indonesia memiliki 38 provinsi, termasuk penambahan provinsi-provinsi baru di wilayah Papua.'
+      },
+      {
+        q: '4. Unsur interpretasi citra yang berkaitan dengan susunan keruangan teratur seperti barisan tanaman perkebunan disebut...',
+        options: ['Pola', 'Situs', 'Bayangan'],
+        correct: 0,
+        explain: 'Pola merujuk pada susunan keruangan yang teratur atau berulang pada citra.'
+      },
+      {
+        q: '5. Lapisan yang mengkaji perairan laut, sungai, danau, dan air tanah di Indonesia disebut...',
+        options: ['Litosfer', 'Hidrosfer', 'Atmosfer'],
+        correct: 1,
+        explain: 'Hidrosfer mencakup seluruh komponen air di Bumi, termasuk perairan kepulauan dan daratan Indonesia.'
+      }
+    ];
+
+    const OFFICIAL_PORTALS = [
+      { name: 'Ina-Geoportal / TanahAir Indonesia (BIG)', org: 'Badan Informasi Geospasial', url: 'https://tanahair.indonesia.go.id/', desc: 'Portal informasi geospasial dasar dan peta resmi wilayah Indonesia.' },
+      { name: 'BMKG (Cuaca, Iklim & Geofisika)', org: 'Badan Meteorologi, Klimatologi, dan Geofisika', url: 'https://www.bmkg.go.id/', desc: 'Informasi cuaca, peringatan dini iklim, gempa bumi, dan tsunami.' },
+      { name: 'BRIN (Riset & Penginderaan Jauh)', org: 'Badan Riset dan Inovasi Nasional', url: 'https://www.brin.go.id/', desc: 'Riset sains kebumian, pemanfaatan data satelit, dan keanekaragaman hayati.' },
+      { name: 'BNPB InaRISK', org: 'Badan Nasional Penanggulangan Bencana', url: 'https://inarisk.bnpb.go.id/', desc: 'Peta kajian risiko bencana dan ketangguhan wilayah di Indonesia.' }
+    ];
+
+    // =========================================================================
+    // 2. STATE APLIKASI
+    // =========================================================================
+    const state = {
+      activeTab: 'explorer',
+      selectedRegionIndex: 7, // Default: Raja Ampat & Papua
+      sensorMode: 'rgb',
+      selectedDate: '2026-12-12',
+      provinceFilter: 'ALL',
+      canvasZoom: 1,
+      canvasPanX: 0,
+      canvasPanY: 0,
+      isDraggingCanvas: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      dragMovedDistance: 0,
+      quizAnswers: {},
+      customDetectedFeature: null
+    };
+
+    // =========================================================================
+    // 3. INISIALISASI & NAVIGASI
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initRegionChips();
+      initQuickDateButtons();
+      renderArchiveSnapshot(state.selectedDate);
+      renderIslands();
+      renderProvinces();
+      renderEightElements();
+      renderFiveGeospheres();
+      renderQuiz();
+      renderOfficialPortals();
+      updateShareBuilder();
+
+      selectRegion(state.selectedRegionIndex, false);
+      setSensorMode('rgb', false);
+      handleResizeAllCanvases();
+      startAnimationLoop();
+    });
+
+    window.addEventListener('resize', () => {
+      handleResizeAllCanvases();
+    });
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchMainTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'main-tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition bg-gradient-to-r from-nusantara-navy to-lagoon text-white shadow'
+          : 'main-tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700';
+      });
+
+      if (tabName === 'explorer') {
+        handleResizeAllCanvases();
+      }
+    }
+
+    // =========================================================================
+    // 4. PETA 9 WILAYAH INDONESIA & PROFIL ELEVASI
+    // =========================================================================
+    function initRegionChips() {
+      const container = document.getElementById('nineRegionChips');
+      container.innerHTML = NINE_REGIONS.map((reg, idx) => `
+        <button
+          type="button"
+          id="chip-reg-${idx}"
+          onclick="selectRegion(${idx}, true)"
+          class="rounded-xl px-2.5 py-2 text-[11px] sm:text-xs font-bold border transition text-left truncate ${
+            idx === state.selectedRegionIndex
+              ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-sm'
+              : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-200'
+          }"
+        >
+          ${idx + 1}. ${reg.shortName}
+        </button>
+      `).join('');
+    }
+
+    function selectRegion(index, shouldNotify = true) {
+      state.selectedRegionIndex = index;
+      state.customDetectedFeature = null;
+      const reg = NINE_REGIONS[index];
+
+      // Perbarui chip
+      NINE_REGIONS.forEach((_, idx) => {
+        const chip = document.getElementById(`chip-reg-${idx}`);
+        if (!chip) return;
+        chip.className = idx === index
+          ? 'rounded-xl px-2.5 py-2 text-[11px] sm:text-xs font-bold border transition text-left truncate bg-amber-400 text-slate-950 border-amber-500 shadow-sm'
+          : 'rounded-xl px-2.5 py-2 text-[11px] sm:text-xs font-bold border transition text-left truncate bg-white hover:bg-amber-50 text-slate-700 border-slate-200';
+      });
+
+      document.getElementById('canvasRegionBadge').textContent = reg.name;
+      document.getElementById('regTzBadge').textContent = reg.tz;
+      document.getElementById('regCoordText').textContent = reg.coords;
+      document.getElementById('regNameTitle').textContent = reg.name;
+      document.getElementById('regProvinceSub').textContent = `by:Azril • Eksplorasi Wilayah ${index + 1} dari 9`;
+      document.getElementById('regCategoryTag').textContent = reg.category;
+      document.getElementById('regSummary').textContent = reg.summary;
+      document.getElementById('regMaxElev').textContent = `Elevasi Puncak: ${reg.elevMax}`;
+      document.getElementById('canvasCoordBadge').textContent = `Lat/Lon: ${reg.coords}`;
+
+      document.getElementById('detectedFeatureName').textContent = reg.featureName;
+      document.getElementById('detectedFeatureDesc').textContent = reg.featureDesc;
+      document.getElementById('metricNdvi').textContent = `NDVI: ${reg.ndvi}`;
+      document.getElementById('metricTemp').textContent = `Suhu: ${reg.temp}`;
+      document.getElementById('metricElev').textContent = `Elevasi: ${reg.elevMax}`;
+
+      resetCanvasView();
+      drawElevationProfile();
+      updateShareBuilder();
+
+      if (shouldNotify) {
+        showToast(`Wilayah aktif: ${reg.name} (${reg.tz})`);
+      }
+    }
+
+    function visitSelectedRegion() {
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      resetCanvasView();
+      setSensorMode('rgb', false);
+      document.getElementById('detectedFeatureName').textContent = `Kunjungan Wilayah: ${reg.name}`;
+      document.getElementById('detectedFeatureDesc').textContent = `${reg.summary} (${reg.featureDesc})`;
+      showToast(`Mengunjungi ${reg.name} — koordinat ${reg.coords}`);
+    }
+
+    function detectSelectedRegionImage() {
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      // Siklus ke mode citra berikutnya untuk memperkaya deteksi
+      const modes = ['cir', 'thermal', 'bathymetry', 'rgb'];
+      const nextIdx = (modes.indexOf(state.sensorMode) + 1) % modes.length;
+      setSensorMode(modes[nextIdx], false);
+
+      const modeLabels = {
+        rgb: 'RGB Warna Asli',
+        cir: 'Inframerah Palsu (CIR / NDVI)',
+        thermal: 'Termal & Anomali Panas',
+        bathymetry: 'Batimetri & Elevasi Medan'
+      };
+
+      document.getElementById('detectedFeatureName').textContent = `Deteksi [${modeLabels[state.sensorMode]}]: ${reg.featureName}`;
+      document.getElementById('detectedFeatureDesc').textContent = `Analisis ${modeLabels[state.sensorMode]} pada ${reg.name} (${reg.coords}) menunjukkan ${reg.featureDesc.toLowerCase()}`;
+      showToast(`Deteksi citra ${modeLabels[state.sensorMode]} aktif untuk ${reg.shortName}`);
+    }
+
+    // Menggambar Peta Interaktif 9 Titik Nusantara
+    function drawNusantaraMap(timeSec) {
+      const canvas = document.getElementById('nusantaraMapCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Latar Samudra Nusantara
+      const oceanGrad = ctx.createLinearGradient(0, 0, w, h);
+      oceanGrad.addColorStop(0, '#072447');
+      oceanGrad.addColorStop(0.55, '#0b3c6d');
+      oceanGrad.addColorStop(1, '#062c49');
+      ctx.fillStyle = oceanGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Garis Khatulistiwa (0° Lintang)
+      const eqY = h * 0.48;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, eqY);
+      ctx.lineTo(w, eqY);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.75)';
+      ctx.font = 'bold 10px Inter, sans-serif';
+      ctx.fillText('Ekuator 0°', 10, eqY - 5);
+      ctx.restore();
+
+      // Siluet pulau-pulau utama Indonesia secara proporsional
+      const drawIslandPoly = (pts, fillColor, strokeColor) => {
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach(([px, py], i) => {
+          const cx = px * w;
+          const cy = py * h;
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        });
+        ctx.closePath();
+        ctx.fillStyle = fillColor;
+        ctx.fill();
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const landFill = 'rgba(16, 185, 129, 0.36)';
+      const landStroke = 'rgba(110, 231, 183, 0.75)';
+
+      // Sumatra
+      drawIslandPoly([
+        [0.08, 0.22], [0.15, 0.24], [0.22, 0.44], [0.29, 0.61],
+        [0.26, 0.65], [0.19, 0.50], [0.12, 0.35]
+      ], landFill, landStroke);
+
+      // Natuna
+      drawIslandPoly([
+        [0.24, 0.21], [0.27, 0.22], [0.26, 0.27], [0.23, 0.25]
+      ], landFill, landStroke);
+
+      // Jawa
+      drawIslandPoly([
+        [0.27, 0.69], [0.35, 0.72], [0.43, 0.77], [0.42, 0.80],
+        [0.34, 0.76], [0.27, 0.73]
+      ], landFill, landStroke);
+
+      // Bali & Nusa Tenggara
+      drawIslandPoly([
+        [0.44, 0.78], [0.49, 0.80], [0.56, 0.83], [0.55, 0.86],
+        [0.48, 0.83], [0.44, 0.81]
+      ], landFill, landStroke);
+
+      // Kalimantan
+      drawIslandPoly([
+        [0.37, 0.36], [0.47, 0.27], [0.54, 0.36], [0.51, 0.56],
+        [0.42, 0.58], [0.37, 0.47]
+      ], landFill, landStroke);
+
+      // Sulawesi
+      drawIslandPoly([
+        [0.55, 0.43], [0.63, 0.34], [0.65, 0.37], [0.59, 0.45],
+        [0.65, 0.52], [0.62, 0.55], [0.58, 0.50], [0.56, 0.63],
+        [0.53, 0.61], [0.55, 0.48]
+      ], landFill, landStroke);
+
+      // Maluku
+      drawIslandPoly([
+        [0.68, 0.46], [0.73, 0.48], [0.75, 0.62], [0.70, 0.64],
+        [0.68, 0.55]
+      ], landFill, landStroke);
+
+      // Papua
+      drawIslandPoly([
+        [0.77, 0.49], [0.89, 0.44], [0.96, 0.53], [0.94, 0.69],
+        [0.84, 0.68], [0.78, 0.59]
+      ], landFill, landStroke);
+
+      // Gambar 9 Titik Interaktif
+      NINE_REGIONS.forEach((reg, idx) => {
+        const px = reg.xNorm * w;
+        const py = reg.yNorm * h;
+        const isSelected = idx === state.selectedRegionIndex;
+
+        // Ring animasi untuk titik terpilih
+        if (isSelected) {
+          const pulseR = 11 + Math.sin(timeSec * 4) * 4;
+          ctx.beginPath();
+          ctx.arc(px, py, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, py, isSelected ? 7.5 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = isSelected ? '#fbbf24' : '#34d399';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#06152b';
+        ctx.stroke();
+
+        // Label angka & nama singkat
+        ctx.font = isSelected ? 'bold 11px Inter, sans-serif' : '600 10px Inter, sans-serif';
+        const label = `${idx + 1}. ${reg.shortName}`;
+        const textW = ctx.measureText(label).width;
+        const lx = Math.min(Math.max(px - textW / 2, 6), w - textW - 12);
+        const ly = py > h * 0.72 ? py - 12 : py + 17;
+
+        ctx.fillStyle = isSelected ? 'rgba(251, 191, 36, 0.95)' : 'rgba(6, 21, 43, 0.78)';
+        ctx.beginPath();
+        ctx.roundRect(lx - 3, ly - 10, textW + 6, 14, 5);
+        ctx.fill();
+
+        ctx.fillStyle = isSelected ? '#06152b' : '#ffffff';
+        ctx.fillText(label, lx, ly + 0.5);
+      });
+    }
+
+    // Klik pada peta 9 wilayah untuk memilih titik terdekat
+    function handleMapCanvasClick(evt) {
+      const canvas = document.getElementById('nusantaraMapCanvas');
+      const rect = canvas.getBoundingClientRect();
+      const clickX = (evt.clientX - rect.left) * (canvas.width / rect.width);
+      const clickY = (evt.clientY - rect.top) * (canvas.height / rect.height);
+
+      let closestIdx = 0;
+      let minDist = Infinity;
+      NINE_REGIONS.forEach((reg, idx) => {
+        const px = reg.xNorm * canvas.width;
+        const py = reg.yNorm * canvas.height;
+        const d = Math.hypot(clickX - px, clickY - py);
+        if (d < minDist) {
+          minDist = d;
+          closestIdx = idx;
+        }
+      });
+
+      selectRegion(closestIdx, true);
+    }
+
+    // Menggambar Grafik Profil Elevasi
+    function drawElevationProfile() {
+      const canvas = document.getElementById('elevationProfileCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+
+      ctx.clearRect(0, 0, w, h);
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      const values = reg.profile;
+      const maxVal = Math.max(...values, 100);
+
+      // Garis grid horizontal
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 3; g++) {
+        const gy = (h / 4) * g;
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      const stepX = w / (values.length - 1);
+      const areaGrad = ctx.createLinearGradient(0, 0, 0, h);
+      areaGrad.addColorStop(0, 'rgba(234, 88, 12, 0.55)');
+      areaGrad.addColorStop(0.65, 'rgba(16, 185, 129, 0.35)');
+      areaGrad.addColorStop(1, 'rgba(2, 132, 199, 0.15)');
+
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      values.forEach((val, i) => {
+        const px = i * stepX;
+        const py = h - ((val / maxVal) * (h - 14)) - 4;
+        ctx.lineTo(px, py);
+      });
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = areaGrad;
+      ctx.fill();
+
+      ctx.beginPath();
+      values.forEach((val, i) => {
+        const px = i * stepX;
+        const py = h - ((val / maxVal) * (h - 14)) - 4;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Titik puncak
+      values.forEach((val, i) => {
+        const px = i * stepX;
+        const py = h - ((val / maxVal) * (h - 14)) - 4;
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#06152b';
+        ctx.fill();
+      });
+    }
+
+    // =========================================================================
+    // 5. KANVAS PENGINDERAAN JAUH MULTI-LAPIS REALISTIS (PAN, ZOOM & DETEKSI)
+    // =========================================================================
+    function setSensorMode(mode, notify = true) {
+      state.sensorMode = mode;
+      document.querySelectorAll('.sensor-btn').forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'sensor-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-emerald-600 text-white shadow transition'
+          : 'sensor-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200 transition';
+      });
+
+      const legendEl = document.getElementById('canvasLegend');
+      if (mode === 'rgb') {
+        legendEl.innerHTML = `
+          <div class="font-bold text-emerald-300">Legenda RGB Warna Asli</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Vegetasi &amp; Hutan Tropis</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span>Perairan Dangkal &amp; Laguna</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>Pesisir / Pasir / Permukiman</div>
+        `;
+      } else if (mode === 'cir') {
+        legendEl.innerHTML = `
+          <div class="font-bold text-rose-300">Legenda Inframerah palsu (CIR)</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>Kanopi Sehat (NIR Tinggi)</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-pink-300"></span>Vegetasi Sedang / Perkebunan</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-sky-900 border border-sky-400"></span>Badan Air (Menyerap NIR)</div>
+        `;
+      } else if (mode === 'thermal') {
+        legendEl.innerHTML = `
+          <div class="font-bold text-amber-300">Legenda Termal &amp; Panas</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-red-500"></span>Anomali Panas / Kawah / Urban</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>Suhu Permukaan Sedang</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-indigo-500"></span>Permukaan Lebih Sejuk / Air</div>
+        `;
+      } else {
+        legendEl.innerHTML = `
+          <div class="font-bold text-cyan-300">Legenda Batimetri &amp; Elevasi</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-600"></span>Puncak &amp; Punggungan Tinggi</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>Dataran &amp; Lereng Menengah</div>
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-blue-900 border border-cyan-300"></span>Laut Dalam / Palung</div>
+        `;
+      }
+
+      if (notify) {
+        showToast(`Mode citra diubah ke: ${mode.toUpperCase()}`);
+      }
+    }
+
+    function adjustCanvasZoom(delta) {
+      state.canvasZoom = Math.min(2.6, Math.max(0.8, +(state.canvasZoom + delta).toFixed(2)));
+      document.getElementById('zoomReadout').textContent = `Zoom: ${Math.round(state.canvasZoom * 100)}%`;
+    }
+
+    function resetCanvasView() {
+      state.canvasZoom = 1;
+      state.canvasPanX = 0;
+      state.canvasPanY = 0;
+      document.getElementById('zoomReadout').textContent = 'Zoom: 100%';
+    }
+
+    // Menggambar landskap & simulasi citra penginderaan jarak jauh realistis multi-lapis
+    function drawRemoteSensingCanvas(timeSec) {
+      const canvas = document.getElementById('remoteSensingCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      const mode = state.sensorMode;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2 + state.canvasPanX, h / 2 + state.canvasPanY);
+      ctx.scale(state.canvasZoom, state.canvasZoom);
+      ctx.translate(-w / 2, -h / 2);
+
+      // LAPISAN 1: Lautan & Batimetri dengan gelombang realistis
+      const seaGrad = ctx.createLinearGradient(0, 0, w, h);
+      if (mode === 'cir') {
+        seaGrad.addColorStop(0, '#091833');
+        seaGrad.addColorStop(1, '#040b1a');
+      } else if (mode === 'thermal') {
+        seaGrad.addColorStop(0, '#1e1b4b');
+        seaGrad.addColorStop(1, '#312e81');
+      } else if (mode === 'bathymetry') {
+        seaGrad.addColorStop(0, '#0284c7');
+        seaGrad.addColorStop(0.5, '#0c4a6e');
+        seaGrad.addColorStop(1, '#041e3a');
+      } else {
+        seaGrad.addColorStop(0, '#0ea5e9');
+        seaGrad.addColorStop(0.55, '#0369a1');
+        seaGrad.addColorStop(1, '#062447');
+      }
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(-w * 0.5, -h * 0.5, w * 2, h * 2);
+
+      // Paparan terumbu/air dangkal di sekitar pulau
+      const reefColor = mode === 'cir'
+        ? 'rgba(30, 58, 138, 0.45)'
+        : mode === 'thermal'
+          ? 'rgba(99, 102, 241, 0.35)'
+          : 'rgba(45, 212, 191, 0.32)';
+      ctx.fillStyle = reefColor;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.44, h * 0.56, w * 0.34, h * 0.25, -0.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Riak gelombang laut halus
+      ctx.strokeStyle = mode === 'cir' ? 'rgba(147, 197, 253, 0.14)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1.2;
+      for (let row = 0; row < 12; row++) {
+        const wy = ((row + 1) / 13) * h;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const waveY = wy + Math.sin(x * 0.025 + timeSec * 1.8 + row) * 3.5;
+          if (x === 0) ctx.moveTo(x, waveY);
+          else ctx.lineTo(x, waveY);
+        }
+        ctx.stroke();
+      }
+
+      // LAPISAN 2: Daratan Utama & Gugusan Pulau Berkontur
+      const landGrad = ctx.createLinearGradient(w * 0.15, h * 0.25, w * 0.78, h * 0.75);
+      if (mode === 'cir') {
+        landGrad.addColorStop(0, '#be123c');
+        landGrad.addColorStop(0.55, '#e11d48');
+        landGrad.addColorStop(1, '#fb7185');
+      } else if (mode === 'thermal') {
+        landGrad.addColorStop(0, '#f59e0b');
+        landGrad.addColorStop(0.55, '#ea580c');
+        landGrad.addColorStop(1, '#991b1b');
+      } else if (mode === 'bathymetry') {
+        landGrad.addColorStop(0, '#34d399');
+        landGrad.addColorStop(0.55, '#eab308');
+        landGrad.addColorStop(1, '#9a3412');
+      } else {
+        landGrad.addColorStop(0, '#10b981');
+        landGrad.addColorStop(0.55, '#059669');
+        landGrad.addColorStop(1, '#065f46');
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(w * 0.14, h * 0.54);
+      ctx.bezierCurveTo(w * 0.22, h * 0.26, w * 0.45, h * 0.22, w * 0.66, h * 0.36);
+      ctx.bezierCurveTo(w * 0.78, h * 0.45, w * 0.74, h * 0.69, w * 0.55, h * 0.75);
+      ctx.bezierCurveTo(w * 0.36, h * 0.80, w * 0.18, h * 0.70, w * 0.14, h * 0.54);
+      ctx.closePath();
+      ctx.fillStyle = landGrad;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = mode === 'cir' ? '#fecdd3' : '#a7f3d0';
+      ctx.stroke();
+
+      // Garis kontur topografi di daratan
+      for (let c = 1; c <= 3; c++) {
+        ctx.save();
+        ctx.strokeStyle = mode === 'thermal' ? 'rgba(254, 240, 138, 0.32)' : 'rgba(255, 255, 255, 0.22)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.49, w * (0.19 - c * 0.035), h * (0.15 - c * 0.028), -0.15, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // LAPISAN 3: Sungai / Aliran Air Berkelok
+      ctx.beginPath();
+      ctx.moveTo(w * 0.46, h * 0.39);
+      ctx.bezierCurveTo(w * 0.39, h * 0.48, w * 0.50, h * 0.57, w * 0.33, h * 0.69);
+      ctx.strokeStyle = mode === 'cir' ? '#0f172a' : mode === 'thermal' ? '#38bdf8' : '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // LAPISAN 4: Tekstur Kanopi Vegetasi / Klaster Objek
+      const seedBase = state.selectedRegionIndex * 37 + 11;
+      for (let i = 0; i < 46; i++) {
+        const tx = w * (0.21 + ((Math.sin(seedBase + i * 19.3) * 0.5 + 0.5) * 0.46));
+        const ty = h * (0.31 + ((Math.cos(seedBase + i * 13.7) * 0.5 + 0.5) * 0.39));
+        const r = 4.5 + (i % 4) * 2.2;
+
+        ctx.beginPath();
+        ctx.arc(tx, ty, r, 0, Math.PI * 2);
+        if (mode === 'cir') {
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 45, 85, 0.72)' : 'rgba(190, 18, 60, 0.65)';
+        } else if (mode === 'thermal') {
+          ctx.fillStyle = i % 5 === 0 ? 'rgba(254, 240, 138, 0.75)' : 'rgba(234, 88, 12, 0.65)';
+        } else {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(52, 211, 153, 0.55)' : 'rgba(6, 95, 70, 0.55)';
+        }
+        ctx.fill();
+      }
+
+      // LAPISAN 5: Fitur Deteksi Interaktif (Gunung Api / Hotspot, Kawasan Konservasi/Pesisir, Alur Sungai)
+      const hotspots = [
+        {
+          id: 'peak',
+          x: w * 0.48,
+          y: h * 0.43,
+          label: 'Puncak & Kawah / Topografi Tinggi',
+          desc: `Titik elevasi utama pada ${reg.name} (${reg.elevMax}). Pada mode termal & batimetri memperlihatkan gradien suhu/ketinggian yang jelas.`,
+          ndvi: '0.64',
+          temp: mode === 'thermal' ? '46.8°C (Anomali)' : '22.5°C',
+          elev: reg.elevMax
+        },
+        {
+          id: 'forest',
+          x: w * 0.31,
+          y: h * 0.47,
+          label: 'Kanopi Hutan & Vegetasi Tropis',
+          desc: `Bentang vegetasi lebat di ${reg.name}. Pantulan klorofil/NIR tinggi menandakan biomassa aktif dan penyerapan karbon alami.`,
+          ndvi: reg.ndvi,
+          temp: '27.4°C',
+          elev: '340 m'
+        },
+        {
+          id: 'coastal',
+          x: w * 0.66,
+          y: h * 0.62,
+          label: 'Zona Pesisir, Terumbu & Perairan',
+          desc: `Interaksi darat-laut di sekitar ${reg.shortName}. Menunjukkan gradasi kedalaman, sedimentasi pesisir, dan dinamika arus.`,
+          ndvi: '-0.12 (Air)',
+          temp: reg.temp,
+          elev: '0 m (dpl)'
+        }
+      ];
+
+      hotspots.forEach((spot, idx) => {
+        const pulse = 9 + Math.sin(timeSec * 3.5 + idx) * 2.5;
+        ctx.beginPath();
+        ctx.arc(spot.x, spot.y, pulse, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(spot.x, spot.y, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 && mode === 'thermal' ? '#ef4444' : '#fbbf24';
+        ctx.fill();
+        ctx.strokeStyle = '#06152b';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      });
+
+      // Simpan titik hotspot terproyeksi ke window untuk deteksi klik
+      window.__canvasHotspots = hotspots;
+
+      // Grid koordinat tipis
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= w; gx += 64) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= h; gy += 64) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // Interaksi sentuh/mouse pan & klik deteksi pada kanvas utama
+    (function attachCanvasInteractions() {
+      const canvas = document.getElementById('remoteSensingCanvas');
+      if (!canvas) return;
+
+      const getCanvasPoint = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const onPointerDown = (clientX, clientY) => {
+        state.isDraggingCanvas = true;
+        state.dragStartX = clientX - state.canvasPanX;
+        state.dragStartY = clientY - state.canvasPanY;
+        state.dragMovedDistance = 0;
+      };
+
+      const onPointerMove = (clientX, clientY) => {
+        if (!state.isDraggingCanvas) return;
+        const nextX = clientX - state.dragStartX;
+        const nextY = clientY - state.dragStartY;
+        state.dragMovedDistance += Math.hypot(nextX - state.canvasPanX, nextY - state.canvasPanY);
+        state.canvasPanX = nextX;
+        state.canvasPanY = nextY;
+      };
+
+      const onPointerUp = (clientX, clientY) => {
+        if (!state.isDraggingCanvas) return;
+        state.isDraggingCanvas = false;
+
+        // Jika hanya klik/tap singkat (< 7px geser), lakukan deteksi fitur
+        if (state.dragMovedDistance < 7 && typeof clientX === 'number') {
+          const pt = getCanvasPoint(clientX, clientY);
+          // Transformasi balik ke ruang koordinat dunia kanvas
+          const worldX = (pt.x - (canvas.width / 2 + state.canvasPanX)) / state.canvasZoom + canvas.width / 2;
+          const worldY = (pt.y - (canvas.height / 2 + state.canvasPanY)) / state.canvasZoom + canvas.height / 2;
+
+          const spots = window.__canvasHotspots || [];
+          let matched = null;
+          spots.forEach((sp) => {
+            if (Math.hypot(worldX - sp.x, worldY - sp.y) < 34) {
+              matched = sp;
+            }
+          });
+
+          const reg = NINE_REGIONS[state.selectedRegionIndex];
+          if (matched) {
+            document.getElementById('detectedFeatureName').textContent = `${matched.label} (${reg.shortName})`;
+            document.getElementById('detectedFeatureDesc').textContent = matched.desc;
+            document.getElementById('metricNdvi').textContent = `NDVI: ${matched.ndvi}`;
+            document.getElementById('metricTemp').textContent = `Suhu: ${matched.temp}`;
+            document.getElementById('metricElev').textContent = `Elevasi: ${matched.elev}`;
+            showToast(`Terdeteksi: ${matched.label}`);
+          } else {
+            const isLandApprox = Math.hypot(worldX - canvas.width * 0.45, worldY - canvas.height * 0.52) < canvas.width * 0.24;
+            document.getElementById('detectedFeatureName').textContent = isLandApprox
+              ? `Sampel Permukaan Daratan (${reg.shortName})`
+              : `Sampel Kolom Perairan Nusantara (${reg.shortName})`;
+            document.getElementById('detectedFeatureDesc').textContent = isLandApprox
+              ? `Piksel daratan pada mode ${state.sensorMode.toUpperCase()} di sekitar ${reg.name}. Coba klik titik kuning berkedip untuk detail fitur utama.`
+              : `Piksel perairan pada mode ${state.sensorMode.toUpperCase()} di sekitar ${reg.name}. Nilai pantulan inframerah rendah pada badan air.`;
+            document.getElementById('metricNdvi').textContent = `NDVI: ${isLandApprox ? reg.ndvi : '-0.18'}`;
+            document.getElementById('metricTemp').textContent = `Suhu: ${isLandApprox ? reg.temp : '28.1°C'}`;
+            document.getElementById('metricElev').textContent = `Elevasi: ${isLandApprox ? '185 m' : '0 m'}`;
+          }
+        }
+      };
+
+      canvas.addEventListener('mousedown', (e) => onPointerDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', (e) => onPointerUp(e.clientX, e.clientY));
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) {
+          onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', (e) => {
+        const t = e.changedTouches && e.changedTouches[0];
+        onPointerUp(t ? t.clientX : undefined, t ? t.clientY : undefined);
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        adjustCanvasZoom(e.deltaY < 0 ? 0.15 : -0.15);
+      }, { passive: false });
+
+      const mapCanvas = document.getElementById('nusantaraMapCanvas');
+      if (mapCanvas) {
+        mapCanvas.addEventListener('click', handleMapCanvasClick);
+      }
+    })();
+
+    // Menyesuaikan resolusi internal seluruh kanvas dengan ukuran kontainer
+    function handleResizeAllCanvases() {
+      const ids = ['remoteSensingCanvas', 'nusantaraMapCanvas', 'elevationProfileCanvas'];
+      ids.forEach((id) => {
+        const c = document.getElementById(id);
+        if (!c || !c.parentElement) return;
+        const rect = c.parentElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          c.width = Math.floor(rect.width);
+          c.height = Math.floor(rect.height);
+        }
+      });
+      drawElevationProfile();
+    }
+
+    // Loop animasi utama setelah window load
+    function startAnimationLoop() {
+      const loop = (nowMs) => {
+        const t = nowMs * 0.001;
+        if (state.activeTab === 'explorer') {
+          drawRemoteSensingCanvas(t);
+          drawNusantaraMap(t);
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 6. ARSIP WAKTU & PENCARIAN REAL-TIME
+    // =========================================================================
+    function initQuickDateButtons() {
+      const dates = Object.keys(ARCHIVE_SNAPSHOTS);
+      const container = document.getElementById('quickDateButtons');
+      container.innerHTML = dates.map((d) => {
+        const isCurrent = d === state.selectedDate;
+        return `
+          <button
+            type="button"
+            onclick="handleDateChange('${d}')"
+            class="rounded-xl px-3 py-1.5 text-xs font-bold border transition ${
+              isCurrent
+                ? 'bg-nusantara-navy text-amber-300 border-nusantara-navy'
+                : 'bg-slate-100 hover:bg-amber-50 text-slate-700 border-slate-200'
+            }"
+          >
+            ${d}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleDateChange(dateStr) {
+      state.selectedDate = dateStr;
+      const selectEl = document.getElementById('archiveDateSelect');
+      if (selectEl) selectEl.value = dateStr;
+      const snap = ARCHIVE_SNAPSHOTS[dateStr] || ARCHIVE_SNAPSHOTS['2026-12-12'];
+      document.getElementById('headerDateText').textContent = snap.label;
+      document.getElementById('footerDateLabel').textContent = snap.label;
+      initQuickDateButtons();
+      renderArchiveSnapshot(dateStr);
+      updateShareBuilder();
+      showToast(`Arsip waktu aktif: ${snap.label}`);
+    }
+
+    function renderArchiveSnapshot(dateStr) {
+      const snap = ARCHIVE_SNAPSHOTS[dateStr] || ARCHIVE_SNAPSHOTS['2026-12-12'];
+      document.getElementById('archiveHeadlineDate').textContent = snap.label;
+      const grid = document.getElementById('archiveSnapshotGrid');
+      grid.innerHTML = snap.items.map((item) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 hover:border-emerald-400 transition">
+          <span class="inline-block rounded-lg px-2.5 py-1 text-[11px] font-bold ${item.tagColor}">${item.badge}</span>
+          <h3 class="font-display font-extrabold text-slate-900 text-sm sm:text-base">${item.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    // Pencarian langsung lintas wilayah, provinsi, kota, pulau, 8 unsur, dan 5 geosfer
+    function handleGlobalSearch(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      const panel = document.getElementById('searchResultsPanel');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const grid = document.getElementById('searchResultsGrid');
+      const summaryTitle = document.getElementById('searchSummaryTitle');
+
+      if (!q) {
+        panel.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      panel.classList.remove('hidden');
+
+      const results = [];
+
+      // 1. Wilayah 9 titik
+      NINE_REGIONS.forEach((reg, idx) => {
+        if (`${reg.name} ${reg.tz} ${reg.category} ${reg.summary}`.toLowerCase().includes(q)) {
+          results.push({
+            type: 'Wilayah Nusantara',
+            badgeClass: 'bg-amber-100 text-amber-800',
+            title: `${reg.name} (${reg.tz})`,
+            subtitle: `${reg.category} • ${reg.coords}`,
+            actionLabel: 'Buka Wilayah',
+            onClick: `switchMainTab('explorer'); selectRegion(${idx}, true);`
+          });
+        }
+      });
+
+      // 2. 38 Provinsi & Kota-Kota
+      PROVINCES_38.forEach((prov) => {
+        const kotaStr = prov.cities.join(', ');
+        if (`${prov.name} ${prov.capital} ${prov.island} ${prov.tz} ${kotaStr}`.toLowerCase().includes(q)) {
+          results.push({
+            type: 'Provinsi & Kota',
+            badgeClass: 'bg-emerald-100 text-emerald-800',
+            title: `${prov.name} — Ibu Kota: ${prov.capital}`,
+            subtitle: `Pulau/Wilayah: ${prov.island} (${prov.tz}) • Kota: ${kotaStr}`,
+            actionLabel: 'Lihat Direktori',
+            onClick: `switchMainTab('directory'); setProvinceFilter('${prov.island.replace(/'/g, "\\'")}');`
+          });
+        }
+      });
+
+      // 3. Pulau utama
+      ISLANDS_DATA.forEach((isl) => {
+        if (`${isl.name} ${isl.tz} ${isl.highlights} ${isl.majorCities}`.toLowerCase().includes(q)) {
+          results.push({
+            type: 'Pulau Indonesia',
+            badgeClass: 'bg-sky-100 text-sky-800',
+            title: `${isl.name} (${isl.tz})`,
+            subtitle: `${isl.provincesCount} • ${isl.highlights}`,
+            actionLabel: 'Lihat Pulau',
+            onClick: `switchMainTab('directory');`
+          });
+        }
+      });
+
+      // 4. 8 Unsur Citra & 5 Geosfer
+      EIGHT_ELEMENTS.forEach((el) => {
+        if (`${el.title} ${el.desc}`.toLowerCase().includes(q)) {
+          results.push({
+            type: 'Unsur Citra Inderaja',
+            badgeClass: 'bg-rose-100 text-rose-800',
+            title: `${el.icon} ${el.title}`,
+            subtitle: el.desc,
+            actionLabel: 'Buka Konsep',
+            onClick: `switchMainTab('concepts');`
+          });
+        }
+      });
+
+      FIVE_GEOSPHERES.forEach((geo) => {
+        if (`${geo.title} ${geo.desc}`.toLowerCase().includes(q)) {
+          results.push({
+            type: 'Geosfer Bumi',
+            badgeClass: 'bg-indigo-100 text-indigo-800',
+            title: `${geo.icon} ${geo.title}`,
+            subtitle: geo.desc,
+            actionLabel: 'Buka Geosfer',
+            onClick: `switchMainTab('concepts');`
+          });
+        }
+      });
+
+      summaryTitle.textContent = `Ditemukan ${results.length} kecocokan untuk "${rawQuery.trim()}"`;
+
+      if (results.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-600">
+            Belum ada data yang cocok dengan kata kunci <strong>"${rawQuery.trim()}"</strong>. Coba cari nama provinsi, kota, pulau, WIB/WITA/WIT, atau istilah inderaja seperti <em>NDVI</em>, <em>Rona</em>, atau <em>Litosfer</em>.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = results.slice(0, 18).map((r) => `
+        <div class="rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-emerald-400 p-4 flex flex-col justify-between gap-3 transition">
+          <div class="space-y-1">
+            <span class="inline-block rounded-lg px-2.5 py-0.5 text-[11px] font-bold ${r.badgeClass}">${r.type}</span>
+            <h3 class="font-display font-extrabold text-sm text-slate-900">${r.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${r.subtitle}</p>
+          </div>
+          <div>
+            <button type="button" onclick="${r.onClick}" class="rounded-xl bg-nusantara-navy hover:bg-lagoon text-white font-bold text-xs px-3 py-1.5 transition">
+              ${r.actionLabel} →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById('globalSearchInput');
+      inp.value = '';
+      handleGlobalSearch('');
+    }
+
+    // =========================================================================
+    // 7. RENDER DIREKTORI PULAU, 38 PROVINSI, 8 UNSUR & 5 GEOSFER
+    // =========================================================================
+    function renderIslands() {
+      const grid = document.getElementById('islandsGrid');
+      grid.innerHTML = ISLANDS_DATA.map((isl) => `
+        <div class="rounded-2xl bg-gradient-to-br from-slate-50 to-sky-50/70 border border-slate-200 p-4 space-y-2 hover:border-lagoon transition">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-extrabold text-base text-slate-900">${isl.name}</h3>
+            <span class="rounded-lg bg-nusantara-navy text-amber-300 font-bold text-[11px] px-2.5 py-0.5">${isl.tz}</span>
+          </div>
+          <p class="text-xs font-bold text-emerald-700">${isl.provincesCount}</p>
+          <p class="text-xs text-slate-700 leading-relaxed">${isl.highlights}</p>
+          <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-200/80"><strong class="text-slate-700">Kota utama:</strong> ${isl.majorCities}</p>
+        </div>
+      `).join('');
+    }
+
+    function setProvinceFilter(filterVal) {
+      state.provinceFilter = filterVal;
+      document.querySelectorAll('.prov-filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === filterVal;
+        btn.className = active
+          ? 'prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-nusantara-navy text-white'
+          : 'prov-filter-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700';
+      });
+      renderProvinces();
+    }
+
+    function renderProvinces() {
+      const grid = document.getElementById('provincesGrid');
+      const filtered = state.provinceFilter === 'ALL'
+        ? PROVINCES_38
+        : PROVINCES_38.filter((p) => p.island === state.provinceFilter);
+
+      grid.innerHTML = filtered.map((prov, idx) => {
+        const tzBadgeColor = prov.tz === 'WIB'
+          ? 'bg-emerald-100 text-emerald-800'
+          : prov.tz === 'WITA'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-sky-100 text-sky-800';
+
+        return `
+          <div class="rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 p-4 shadow-sm transition space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono font-bold text-slate-400">#${idx + 1}</span>
+                <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900">${prov.name}</h3>
+              </div>
+              <span class="rounded-lg px-2.5 py-0.5 text-[11px] font-extrabold ${tzBadgeColor}">${prov.tz}</span>
+            </div>
+            <div class="text-xs text-slate-700 space-y-1">
+              <p><span class="font-bold text-slate-800">Ibu Kota:</span> ${prov.capital}</p>
+              <p><span class="font-bold text-slate-800">Wilayah / Pulau:</span> ${prov.island}</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed"><span class="font-bold text-slate-800">Kota penting:</span> ${prov.cities.join(', ')}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEightElements() {
+      const grid = document.getElementById('eightElementsGrid');
+      grid.innerHTML = EIGHT_ELEMENTS.map((el) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 hover:border-rose-400 p-4 space-y-2 transition">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${el.icon}</span>
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900">${el.title}</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${el.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFiveGeospheres() {
+      const grid = document.getElementById('fiveGeospheresGrid');
+      grid.innerHTML = FIVE_GEOSPHERES.map((geo) => `
+        <div class="rounded-2xl border p-4 space-y-2 ${geo.color}">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${geo.icon}</span>
+            <h3 class="font-display font-extrabold text-base text-slate-900">${geo.title}</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${geo.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. KUIS INTERAKTIF & GEOPORTAL RESMI
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = state.quizAnswers[qIdx];
+        const answered = typeof chosen === 'number';
+        return `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+            <p class="font-bold text-xs sm:text-sm text-slate-900">${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${item.options.map((opt, oIdx) => {
+                let btnStyle = 'bg-white hover:bg-emerald-50 text-slate-700 border-slate-200';
+                if (answered) {
+                  if (oIdx === item.correct) {
+                    btnStyle = 'bg-emerald-600 text-white border-emerald-600';
+                  } else if (oIdx === chosen) {
+                    btnStyle = 'bg-rose-500 text-white border-rose-500';
+                  }
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="answerQuiz(${qIdx}, ${oIdx})"
+                    class="rounded-xl border px-3 py-2 text-xs font-bold text-left transition ${btnStyle}"
+                  >
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `<p class="text-xs text-slate-700 bg-white rounded-xl p-2.5 border border-slate-200">💡 ${item.explain}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      state.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      const isRight = QUIZ_QUESTIONS[qIdx].correct === oIdx;
+      showToast(isRight ? 'Jawaban tepat! Mantap.' : 'Kurang tepat, baca penjelasan singkatnya ya.');
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (state.quizAnswers[idx] === item.correct) score += 1;
+      });
+      document.getElementById('quizScoreBadge').textContent = `Skor: ${score} / ${QUIZ_QUESTIONS.length}`;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const summaryEl = document.getElementById('quizFeedbackSummary');
+      if (answeredCount === QUIZ_QUESTIONS.length) {
+        summaryEl.textContent = score >= 4
+          ? `Hebat! Skor ${score}/${QUIZ_QUESTIONS.length} — Siap menjelajah atlas Nusantara by:Azril!`
+          : `Skor ${score}/${QUIZ_QUESTIONS.length} — Terus eksplorasi tab konsep & peta untuk hasil maksimal.`;
+      } else {
+        summaryEl.textContent = `Terjawab ${answeredCount} dari ${QUIZ_QUESTIONS.length} soal`;
+      }
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      renderQuiz();
+      showToast('Kuis direset.');
+    }
+
+    function renderOfficialPortals() {
+      const list = document.getElementById('officialPortalsList');
+      list.innerHTML = OFFICIAL_PORTALS.map((p) => `
+        <a
+          href="${p.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-lagoon p-4 transition group"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display font-extrabold text-sm text-slate-900 group-hover:text-lagoon">${p.name}</h3>
+              <p class="text-[11px] font-semibold text-emerald-700">${p.org}</p>
+            </div>
+            <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 group-hover:bg-lagoon group-hover:text-white transition">Buka ↗</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5">${p.desc}</p>
+        </a>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. TOOLKIT TAUTAN PUBLIK, QR CODE LOKAL & MODAL BERBAGI
+    // =========================================================================
+    function buildShareUrl() {
+      const baseRaw = (document.getElementById('shareBaseUrlInput')?.value || 'https://geonusantara-azril.netlify.app/').trim();
+      const slugRaw = (document.getElementById('shareSlugInput')?.value || 'azril-nusantara-2026').trim().replace(/\s+/g, '-').toLowerCase();
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      const cleanBase = baseRaw.endsWith('/') ? baseRaw : `${baseRaw}/`;
+      return `${cleanBase}?by=Azril&slug=${encodeURIComponent(slugRaw)}&wilayah=${encodeURIComponent(reg.id)}&tanggal=${encodeURIComponent(state.selectedDate)}`;
+    }
+
+    function updateShareBuilder() {
+      const url = buildShareUrl();
+      const urlInp = document.getElementById('generatedShareUrl');
+      const qrCap = document.getElementById('qrCaptionText');
+      if (urlInp) urlInp.value = url;
+      if (qrCap) qrCap.textContent = url;
+      renderLocalQrMatrix(url);
+    }
+
+    // Menggambar matriks kode QR lokal (21x21 modul dengan finder pattern di 3 sudut)
+    function renderLocalQrMatrix(payloadText) {
+      const canvas = document.getElementById('qrMatrixCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = 21;
+      const pad = 12;
+      const cell = Math.floor((canvas.width - pad * 2) / size);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const grid = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
+              const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = isBorder || isCenter;
+            }
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      // Isi data deterministik dari payloadText
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBottomLeft = r >= size - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          const mix = ((r * 31 + c * 17) ^ (hash >>> ((r + c) % 16))) & 255;
+          grid[r][c] = (mix % 3) !== 0;
+        }
+      }
+
+      ctx.fillStyle = '#06152b';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(pad + c * cell, pad + r * cell, cell - 0.6, cell - 0.6);
+          }
+        }
+      }
+    }
+
+    function copyTextFallback(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Tidak dapat menyalin otomatis, salin manual dari kolom teks.');
+      }
+    }
+
+    function copyShareLink() {
+      const url = buildShareUrl();
+      copyTextFallback(url, 'Tautan publik berhasil disalin!');
+    }
+
+    function copyInviteText() {
+      const url = buildShareUrl();
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      const msg = `Yuk jelajahi GeoNusantara Atlas & Inderaja 2026 (by:Azril)! Wilayah aktif: ${reg.name} (${reg.tz}) • Tanggal: ${state.selectedDate}. Akses di sini: ${url}`;
+      copyTextFallback(msg, 'Pesan undangan berhasil disalin!');
+    }
+
+    function openShareModal() {
+      const url = buildShareUrl();
+      const reg = NINE_REGIONS[state.selectedRegionIndex];
+      document.getElementById('modalPreviewTitle').textContent = `Wilayah: ${reg.name} (${reg.tz})`;
+      document.getElementById('modalPreviewDesc').textContent = `Arsip Tanggal: ${state.selectedDate} • ${reg.summary}`;
+      document.getElementById('modalPreviewUrl').textContent = url;
+      const modal = document.getElementById('sharePreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('sharePreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+                  </html>
